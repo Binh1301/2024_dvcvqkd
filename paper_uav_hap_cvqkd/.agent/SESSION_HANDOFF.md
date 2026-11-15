@@ -1,47 +1,33 @@
 # Session Handoff
 
-2026-11-13 EVID-0239/DEC-0222. Latest user task f0d5073e complete within explicitly
-permitted diagnostic fallback. Package: results/ibrahim_binary_qkd_20261112/.
-Read report_vi.md, README.md, metadata.json, official_055_status.json,
-verification.json, export_audit.json, visual_review.json and tests.log.
+2026-11-16 EVID-0242. Latest user requested color and fewer words. COMPLETE.
+Canonical figures/figure_A_gaussian_and_binary_qkd.pdf/.png now use YlGnBu CLWC,
+light/dark blue binary, concise labels; title/footer paragraphs removed.
+Red windows, times0/300/1000s, offsets0/1500/5000m,16x2km domain, actualCLWC0..300,
+7.2x3.25in frame and illustrative0.1dB threshold unchanged.
 
-Prioritized Dr=0.55 m config; native SKR/Holevo import actually executed and failed
-WinError4551 torch_python.dll. BLOCKED_BY_ENVIRONMENT. No numerical 0.55 m SKR,
-clear-sky evaluation, threshold/root search or monotonicity check executed.
-Official threshold remains null; b=255, mask=False, availability=False (unknown,
-not a measured unavailable state), official ratios null. No official critical
-threshold NPZ and no fallback to 0.1 dB for this branch.
+Current presentation package results/cloud_panorama_color_20261116/README.md,
+render_receipt.json,verification.json,protected_data.json,visual_review.png.
+Previous monochrome figure/producer/receipts preserved in previous_render/.
+Reproduce saved data only:
+.venv/Scripts/python.exe -X utf8 -B scripts/build_cloud_panorama_16km.py --render-only --receipt-directory results/cloud_panorama_color_20261116
 
-Independent 0.1 dB illustration assumes clear feasibility for every saved vertical
-reference column. Preserved [t,y,x] axes, 1000x50x50 original Gaussian/CLWC/A/T,
-no regeneration or physical transmittance change. b=1 at A>=0.1 dB. Diagnostic
-596876/2500000=23.875040% blocked; 596876/601800=99.181788% among A>0 cell-slots.
-All blocked cells retain physical T>0. Geometry is not ray-traced HAP-UAV loss.
+Original data package results/cloud_panorama_16km_20261115_v2/ is hash-identical
+(all15files). No generation ran. Settings/build_arrays/generate ASTs unchanged;
+current renderer takes a separate receipt directory to avoid editing sealed data.
+Old v2 receipts/verifier bind historical monochrome exports, not current colors.
+CURRENTLY_VERIFIED_PASS:source/output/producer hashes, saved A/b consistency,
+vectorPDF one page/zero raster images/fonts embedded,PNG2880x1300/400dpi,
+final render visually inspected with no clipping/overlap,git diff --check.
+No new scientific/full-suite test run; prior74tests remain historical evidence.
 
-CURRENTLY_VERIFIED_PASS:18 new tests+49 cloud regressions=67 scoped tests,
-2.5 million classifications, input/export/producer hashes and 2011 protected
-old files unchanged. Six PNG400dpi/vector PDFs rendered and visually inspected,
-embedded fonts, zero raster images. GIF1000 frames, every map pixel checked in
-time order and y orientation. Full repository suite NOT_RUN due native Torch.
-Preexport metadata-format reader failure, original producer and actual probe
-preserved in preexport_failure/. No old binary/Gaussian arrays overwritten.
-
-New source/config/test/runner/plotter/reporter and model README are independent.
-No QKD/SKR/channel/security/trajectory/frozen/cache/old cloud/result edits,
-AP/source work, training/final-test/heldout/publication, baseline/threshold approval,
-security/evidence/lifecycle promotion, Objective C restart, commit or push.
-Frozen historical hash differs (actual df83ea63... versus historical 561fecc9...);
-E2 INCONCLUSIVE, strict Phase B false, UNVALIDATED_SECURITY_MODEL,
-NOT_READY_FOR_PUBLICATION_SCALE_RUNS and Objective C USER_STOPPED remain.
-Previous Eq14 Dr=0.30 m catalog crossing package v4 remains immutable and separate;
-its continuous/global VA,nu optimization is still NOT_RUN. Prior user geometry
-choice HAPxy(1000,1000)m/UAV2km50x50 was not revoked or silently rebound.
-
-Deliver diagnostic artifacts. Do not automatically use them as official outage or
-trajectory rewards. Unresolved future prerequisites: executable admissible 0.55 m
-evaluator/source/security evidence, position-dependent clear maps and first
-transition/monotonicity, cloud-layer ray geometry and meteorological calibration.
-Branch feat/cloud-11-11, HEAD3e5823f745323bbdbac7165bae1b6676463309e9; prior dirty
-attenuation/threshold work preserved. Full changed-file inventory is in the package.
-Read-only verification from project root:
-.venv/Scripts/python.exe -X utf8 -B results/ibrahim_binary_qkd_20261112/verify.py
+Scientific interpretation remains DEC-0223/EVID-0241: separate frozen-flow
+reference, G_t(x,y)=G_ref(x-vx*t,y),vx=-5m/s; no AR(1) replacement or QKD evaluation.
+Threshold0.1dB diagnostic only; physical transmittance unmodified and positive.
+No old2km/cloud/QKD/SKR/security/frozen/cache/result changes, source/AP work,
+training/test/heldout/publication evaluation, baseline/threshold approval or
+lifecycle promotion. Frozen-hash conflict,E2INCONCLUSIVE,strictPhaseBfalse,
+UNVALIDATED_SECURITY_MODEL,NOT_READY_FOR_PUBLICATION_SCALE_RUNS,ObjectiveC
+USER_STOPPED and official0.55m/nativeTorch blockers unchanged. Deliver.
+Branchfeat/cloud-11-11,HEADadd6401a063a2a027a7da2b0e7b934f79dd7b6c4;
+pre-existing dirty work preserved; no commit/push.

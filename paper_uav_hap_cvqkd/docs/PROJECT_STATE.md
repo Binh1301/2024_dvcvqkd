@@ -1,5 +1,37 @@
 # Project State
 
+Current presentation 2026-11-16 EVID-0242: colored, reduced-label panorama at
+figures/figure_A_gaussian_and_binary_qkd.pdf/.png. Saved data remain in the sealed
+16km v2 package; current figure receipts/QA/reproduction in
+results/cloud_panorama_color_20261116/. Render-only command includes
+--receipt-directory results/cloud_panorama_color_20261116, preserving old receipts.
+Source hashes/scientific functions unchanged; no data regeneration or new test/
+QKD/security/lifecycle evaluation. Prior monochrome version archived there.
+
+## Current: independent 16x2 km cloud panorama COMPLETE; original AR process unchanged
+
+2026-11-15 EVID-0241/DEC-0223. User explicitly authorized a new16x2km domain and
+two-strip/red-window layout. Current figures/figure_A_gaussian_and_binary_qkd.pdf
+and .png use results/cloud_panorama_16km_20261115_v2/; read README.md, metadata.json,
+verification.json. Producer scripts/build_cloud_panorama_16km.py. New spatial
+reference, not original1000ARframes: frozen-flow windows0/300/1000s at0/1500/5000m,
+wind-5m/s,400x50/40m cells. Gaussian-derived CLWC and diagnostic A>=.1dB binary.
+Old cloud/source/attenuation/QKD data untouched; previous six-panel figure archived.
+74scoped tests, exact16array replay, independent half-cell/FFT check,2011protected
+old files verified. PDF7.2x3.25 vector/fonts embedded;PNG400dpi; final render checked.
+No QKD/AR evaluation or training/test/heldout/publication/security promotion.
+Existing scientific/lifecycle/frozen-hash/official0.55m blockers remain.
+
+Historical six-panel presentation (superseded by EVID-0241), EVID-0240:
+requested IEEE 2x3 figure previously exported to
+figures/figure_A_gaussian_and_binary_qkd.pdf/.png, with caption, provenance and
+verification sidecars; producer scripts/plot_ieee_spatiotemporal_cloud.py.
+Saved frames0/500/999 only, vector PDF/400dpiPNG, rendered and visually checked.
+User-requested frame resize:7.2x3.25 inches, six square panels retained;
+PNG2880x1300, prior layout archived in figures/analysis/ieee_cloud_before_resize_20261113/.
+Original simulations/results untouched; illustrative 0.1 dB classification only.
+No scientific/lifecycle/security/threshold approval or evaluation change.
+
 ## Current: independent binary QKD cloud diagnostic COMPLETE; official 0.55 m pending
 
 2026-11-13 EVID-0239/DEC-0222. Package dated per user request:
