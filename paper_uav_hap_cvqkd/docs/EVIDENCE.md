@@ -1,5 +1,97 @@
 # Evidence Register
 
+## EVID-0242 - Panorama color and reduced labels, saved-data rendering only
+
+2026-11-16 user requests color and fewer words. Current canonical PDF/PNG uses
+YlGnBu CLWC, light/dark blue binary states and concise row labels/legend; long
+title/footer text removed. Red windows, times0/300/1000,16x2km coordinates,
+CLWC scale0..300, page7.2x3.25in and diagnostic0.1dB threshold unchanged.
+results/cloud_panorama_color_20261116/ holds current receipts/visual review,
+protected_data.json and previous_render/ (monochrome figure/producer archive).
+Producer scripts/build_cloud_panorama_16km.py --render-only --receipt-directory
+results/cloud_panorama_color_20261116. Original sealed data package is unchanged;
+its old receipts/verifier describe the historical monochrome rendering.
+
+CURRENTLY_VERIFIED_PASS:15 source-package files hash-identical, scientific
+settings/build_arrays/generate ASTs unchanged, existing binary/attenuation
+consistency, PDF one page/zero raster images/embedded fonts,PNG400dpi2880x1300,
+final rendered PDF inspected without overlap/clipping; git diff --check PASS.
+No data generation or scientific/full-suite rerun. EVID-0241's74test result is
+historical scientific evidence, not a new test run. No model/security/lifecycle
+change or QKD threshold validation; all prior blockers remain.
+
+## EVID-0241 - New independent 16x2 km panorama, reference-window layout
+
+2026-11-15 task: user reversed the six-panel preference and explicitly authorized
+creating an additional16x2km domain to match the supplied two-strip reference.
+Completed package results/cloud_panorama_16km_20261115_v2/; current figure at
+figures/figure_A_gaussian_and_binary_qkd.pdf/.png, caption/provenance/verification
+sidecars. Producer scripts/build_cloud_panorama_16km.py; new7 tests in
+tests/test_cloud_panorama_16km.py. Prior six-panel figure/producer/receipts preserved
+in figures/analysis/ieee_cloud_six_panels_before_panorama_20261115/.
+
+400x50/40m grid, new Gaussian spatial realization using the existing
+two-scale spectral law, seed20261111, u5,wf.35,wc1. Fixed old gamma, positive-part
+CLWC with L0.1g/m3,N100cm^-3,H.5km,1550nm unchanged. Displayed CLWC maximum
+297.141596mg/m3 (colorbar300), not the external reference's15mg/m3. No tuning to
+match an unrelated cloud realization. Current image contains two full continuous
+reference strips with grayscale CLWC, black/white diagnostic b, red2km windows at
+0/1500/5000m labeled0/300/1000s. Rightward offsets are sampling coordinates for
+leftward wind-5m/s. This is an explicitly separate FROZEN_FLOW_REFERENCE, no AR
+steps, not a new claim about the old1000-frame AR(1) dataset. No QKD evaluation.
+
+At1500m the offset is37.5cells: spectral latent evaluation followed by nonlinear
+CLWC/A/T/b calculations. Integer offsets use exact slices. Threshold.1dB remains
+illustrative; all physical transmittances positive; vertical reference slab only.
+CURRENTLY_VERIFIED_PASS:74 scoped tests(7new+67prior),16 arrays reproduce exactly,
+50x400 panorama/3x50x50 windows, source/output/producer hashes and no-wrap checks.
+Prior binary read-only verifier confirms61artifacts and2011protected old files
+unchanged. Full repository suite NOT_RUN. Initial attempt is preserved separately
+with its failed test: integer Fourier phase roundoff2.75e-14 violated1e-14 exact-
+crop check. v2 fixes integer extraction and strengthens it to exact equality;
+the half-cell case also passes independent full-complex-FFT comparison.
+
+Current7.2x3.25inch PDF has zero raster images, embedded Times/STIX fonts;
+PNG2880x1300 at400dpi. Latest PDF render visually inspected: no overlap/clipping;
+sampling arrow correctly separated from its label. Metadata, README, archived
+generation producer, tests, visual/export evidence and artifact hashes are bound.
+Old QKD/SKR/channel/security/frozen/cloud/results remain unchanged. No source/AP,
+training/final-test/heldout/publication evaluation or baseline/threshold/lifecycle
+promotion. Frozen discrepancy,E2INCONCLUSIVE,strictPhaseBfalse,UNVALIDATED_SECURITY_MODEL,
+NOT_READY_FOR_PUBLICATION_SCALE_RUNS and ObjectiveC USER_STOPPED remain.
+
+## EVID-0240 - Saved-data IEEE 2x3 cloud figure, presentation only
+
+Historical: canonical figure now superseded by EVID-0241. Six-panel artifact and
+its producer/provenance remain in figures/analysis/ieee_cloud_six_panels_before_panorama_20261115/.
+
+2026-11-13 user requested one figure with Gaussian and diagnostic binary maps at
+t=0,500,999 s. Producer: scripts/plot_ieee_spatiotemporal_cloud.py. Outputs:
+figures/figure_A_gaussian_and_binary_qkd.pdf and .png; exact requested caption
+in .caption.txt, input/producer/output hashes in .provenance.json, export checks
+in .verification.json. Current branch feat/cloud-11-11, startup HEAD add6401a,
+startup worktree clean. Existing simulation packages and their figures unchanged.
+
+CURRENTLY_VERIFIED_PASS for presentation/data binding: original X/A/b shapes and
+coordinates match exactly, all 2500000 resolved classifications equal A>=0.1 dB,
+selected timestamps equal source slots 0/500/999, source and binary hashes match
+saved manifests. Original vector grid cells, no interpolation/regeneration.
+2x3 equal-aspect layout, shared Gaussian scale +/-4.4691979657498235, Times New
+Roman, leftward 5 m/s arrow bound to source wind metadata, light/dark-blue binary
+legend. No undefined cells in these snapshots; renderer preserves 255 separately.
+
+One-page vector PDF has zero raster images and embedded Times/STIX fonts;
+PNG2880x1300 at400dpi. User explicitly selected resizing the whole figure to
+7.2x3.25 inches (matching the supplied PDF) while retaining six square panels.
+Frames0/500/999, source coordinates, colors and thresholds preserved. Prior
+7.16x5.65-inch version archived at figures/analysis/ieee_cloud_before_resize_20261113/.
+Latest PDF rendered/visually inspected after correcting
+row-title/x-label spacing; no clipping/overlap observed. Renderer layout assertions
+and git diff --check PASS. No repository test suite or scientific simulations
+rerun for this presentation-only change. No QKD-outage/finite-size validation,
+physical T=0, or official 0.55 m threshold claim. Existing frozen-hash discrepancy,
+UNVALIDATED_SECURITY_MODEL/NOT_READY and scientific lifecycle gates unchanged.
+
 ## EVID-0239 - Independent binary QKD availability diagnostic; official threshold pending
 
 2026-11-13 completion of user task f0d5073e, requested output namespace dated

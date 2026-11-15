@@ -1,5 +1,19 @@
 # Decision Log
 
+## DEC-0223 - Authorize a separate illustrative panorama, preserve old process
+
+2026-11-15 EVID-0241. User explicitly selects generating an additional16x2km
+domain to recreate the supplied two-strip/red-window layout. This supersedes
+the prior six-panel presentation choice, not the old2km simulation or its AR(1)
+law. Keep the new domain in a separate result namespace and archive the previous
+figure. Represent the single panorama as a frozen-flow reference: positions
+0/1500/5000m sample t0/300/1000 under wind-5m/s; do not relabel them as old AR frames.
+The frozen-flow rendering interpretation is explicit and remains illustrative.
+Keep inherited spatial/CLWC/attenuation parameters, show actual values rather
+than adopting the external reference's15mg/m3 scale or unsupported blockage claim.
+No official QKD outage/availability/finite-size threshold, physical extinction,
+trajectory reward, frozen-model change or security/lifecycle promotion follows.
+
 ## DEC-0222 - Keep binary cloud diagnostic separate from official QKD availability
 
 2026-11-13 EVID-0239. User task f0d5073e explicitly permits an independent

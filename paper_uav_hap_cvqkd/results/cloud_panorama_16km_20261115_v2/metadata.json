@@ -1,0 +1,143 @@
+{
+  "scope": "NEW_INDEPENDENT_FROZEN_FLOW_REFERENCE_NOT_ORIGINAL_AR1",
+  "config": {
+    "nx": 400,
+    "ny": 50,
+    "dx_m": 40.0,
+    "dy_m": 40.0,
+    "dt_s": 1.0,
+    "slots": 1001,
+    "vx_m_s": -5.0,
+    "vy_m_s": 0.0,
+    "tau_c_s": 300.0,
+    "seed": 20261111,
+    "u": 5,
+    "w_f": 0.35,
+    "w_c": 1.0,
+    "guard_m": 1000.0,
+    "initial_fraction": 0.3,
+    "intensity_transform": "softplus",
+    "intensity_scale": 1.0,
+    "intensity_offset": 0.0
+  },
+  "gamma_fixed_reused": 0.6946257315928469,
+  "attenuation_scenario": {
+    "name": "reference",
+    "l0_g_m3": 0.1,
+    "droplet_cm3": 100.0,
+    "thickness_km": 0.5
+  },
+  "wavelength_nm": 1550.0,
+  "threshold_db": 0.1,
+  "AR_steps_executed": 0,
+  "QKD_evaluations": 0,
+  "new_reference_shape_yx": [
+    50,
+    400
+  ],
+  "window_shape_tyx": [
+    3,
+    50,
+    50
+  ],
+  "temporal_law": "G_t(x,y)=G_ref(x-v_x*t,y); frozen reference, no AR innovations",
+  "tau_c_parameter": "Inherited but unused: no AR recursion in this illustration",
+  "half_cell_window": "At t=300s, 1500m=37.5 cells; exact spectral latent evaluation, then nonlinear mapping",
+  "coordinate_convention": "Reference coordinates; observation window maps rightward as cloud wind is leftward",
+  "binary_semantics": "0 below 0.1dB; 1 at/above threshold. Not validated SKR availability",
+  "CLWC_semantics": "Uncalibrated Gaussian-derived surrogate, not a measured cloud",
+  "geometry": "Vertical reference slab only; not HAP-UAV ray tracing",
+  "spectral_boundary": {
+    "status": "CURRENTLY_VERIFIED_PASS",
+    "synthetic_shape_yx": [
+      105,
+      585
+    ],
+    "coarse_shape_yx": [
+      21,
+      117
+    ],
+    "synthetic_extent_xy_m": [
+      23400.0,
+      4200.0
+    ],
+    "crop_index_origin_yx": [
+      25,
+      25
+    ],
+    "guard_required_m": 1000.0,
+    "padding_horizon_s": 1001.0,
+    "last_output_time_s": 1000.0,
+    "backtraces": [
+      {
+        "time_s": 0.0,
+        "x_backtrace_interval_m": [
+          1000.0,
+          17000.0
+        ],
+        "x_minimum_margin_m": 1000.0,
+        "y_backtrace_interval_m": [
+          1000.0,
+          3000.0
+        ],
+        "y_minimum_margin_m": 1000.0
+      },
+      {
+        "time_s": 400.0,
+        "x_backtrace_interval_m": [
+          3000.0,
+          19000.0
+        ],
+        "x_minimum_margin_m": 3000.0,
+        "y_backtrace_interval_m": [
+          1000.0,
+          3000.0
+        ],
+        "y_minimum_margin_m": 1000.0
+      },
+      {
+        "time_s": 1000.0,
+        "x_backtrace_interval_m": [
+          6000.0,
+          22000.0
+        ],
+        "x_minimum_margin_m": 1400.0,
+        "y_backtrace_interval_m": [
+          1000.0,
+          3000.0
+        ],
+        "y_minimum_margin_m": 1000.0
+      },
+      {
+        "time_s": 1001.0,
+        "x_backtrace_interval_m": [
+          6005.0,
+          22005.0
+        ],
+        "x_minimum_margin_m": 1395.0,
+        "y_backtrace_interval_m": [
+          1000.0,
+          3000.0
+        ],
+        "y_minimum_margin_m": 1000.0
+      }
+    ],
+    "proof": "For any innovation birth time s<=t, age t-s lies in [0,horizon]. Backtraces r-v*(t-s) stay inside the unwrapped synthetic rectangle with this guard. No characteristic needs modulo reduction.",
+    "limitation": "Fourier interpolation has global support; this is no geometric re-entry, not compact-support causal independence from periodic covariance images."
+  },
+  "statistics": {
+    "clwc_max_mg_m3": 297.14159613074986,
+    "mean_attenuation_db": 0.9399731201522132,
+    "max_attenuation_db": 13.092366812739936,
+    "minimum_physical_transmittance": 0.049064041466749565,
+    "diagnostic_above_threshold_fraction": 0.24225
+  },
+  "input_hashes": {
+    "src/ibrahim_stationary_cloud.py": "837b9e5b8a4019540fbf4c40ac91a6e834a4e0393b49c119cd912965d6d0d560",
+    "src/ibrahim_continuous_attenuation.py": "d36af3a188477fe0d1fbc3c70df5b3ff5dc979362c840f1f8bbc2950f01666be",
+    "configs/ibrahim_stationary_cloud.json": "520cda0236fe574c946b7438f4bfc13fbd09190bc6d8b13f40e7d38ed7230d64",
+    "configs/ibrahim_continuous_attenuation.json": "1d62da2f749ee14f593e883476fa40c8579afd831f90dee4e3ea6886f6d2b0b3",
+    "results/ibrahim_stationary_cloud_20261111/cloud_fields.npz": "3ddf3a7547fa73a17c6502558b92d01781eb68abf36c6d9f0c9f40a3f401d1cc"
+  },
+  "generation_producer_sha256": "e8f2e6a0ab010233e37c3295eb350ad3b2c38996ed6493b576ce5973616585c0"
+}

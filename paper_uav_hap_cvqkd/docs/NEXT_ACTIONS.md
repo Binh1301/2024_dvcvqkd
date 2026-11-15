@@ -1,5 +1,24 @@
 # Next Actions
 
+Current presentation EVID-0242: deliver colored/reduced-label canonical PDF/PNG.
+Redraw only: .venv/Scripts/python.exe -X utf8 -B scripts/build_cloud_panorama_16km.py --render-only --receipt-directory results/cloud_panorama_color_20261116
+Current export verification is results/cloud_panorama_color_20261116/verification.json.
+The original v2 package verifier binds historical monochrome exports, not the new
+presentation. Preserve its15 files/receipts; no automatic generation/evaluation.
+
+## Current: deliver new16km reference panorama; no automatic model adoption
+
+2026-11-15 EVID-0241/DEC-0223. Deliver current
+figures/figure_A_gaussian_and_binary_qkd.pdf/.png and
+results/cloud_panorama_16km_20261115_v2/README.md. Redraw saved new arrays:
+.venv/Scripts/python.exe -X utf8 -B scripts/build_cloud_panorama_16km.py --render-only
+Read-only verification:
+.venv/Scripts/python.exe -X utf8 -B results/cloud_panorama_16km_20261115_v2/verify.py
+Keep the new frozen-flow reference separate from old AR(1) series and all QKD
+results. Preserve first failed attempt and both earlier six-panel figure archives.
+No automatic AR replacement, QKD/trajectory integration, source/AP jobs, test/
+heldout/publication evaluation, threshold/security approval or ObjectiveC restart.
+
 ## Current: deliver binary diagnostic; no automatic official trajectory coupling
 
 2026-11-13 EVID-0239/DEC-0222. Deliver
