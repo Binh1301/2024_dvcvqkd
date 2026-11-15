@@ -1,0 +1,382 @@
+# TASK: Phase 1 — Transmittance Range Analysis and Channel Clustering Design for HAP–UAV CV-QKD
+
+## 1. Research objective
+
+Implement the first stage of channel clustering following the methodology of:
+
+**Ruppert et al. (2020), "Fading channel estimation for free-space continuous-variable secure quantum communication", Sections 3.1–3.3.**
+
+The ultimate workflow is:
+
+1. Divide transmitted quantum signals into short packages.
+2. Estimate transmittance for each package.
+3. Group packages with similar estimated transmittance.
+4. Compute effective channel parameters and finite-size key yield for each cluster.
+
+**For this task, implement only Steps 1–3 up to the recommendation of cluster boundaries.**
+
+The immediate research questions are:
+
+- What are the actual minimum and maximum transmittance values encountered during UAV operation?
+- How does transmittance vary across time and UAV positions?
+- What is its empirical distribution?
+- How should the transmittance range be divided into clusters?
+- Is J = 3 sufficient, as illustrated in Fig. 4 of Ruppert et al., or are more clusters needed?
+
+Do not assume the answer beforehand.
+
+## 2. Inspect existing repository artifacts
+
+Before any implementation, inspect the existing HAP–UAV CV-QKD repository.
+
+Locate and verify:
+
+- Clear-sky transmittance lookup tables.
+- Stored physical channel moments: E[eta], E[sqrt(eta)], and E[eta*xi].
+- UAV trajectories, if available.
+- Existing Gaussian moving-cloud simulation.
+- Existing 1,000 cloud frames.
+- Continuous CLWC attenuation maps.
+- Binary blockage maps.
+- Existing cumulative clustering diagnostic results.
+- QKD receiver configuration, modulation parameters, and noise conventions.
+
+Relevant previous diagnostic directory:
+
+`uav_cvqkd_optimization/diagnostics/cumulative_clustering_20261114/`
+
+Reuse existing validated artifacts wherever possible.
+
+**Do not regenerate cloud fields, recalculate expensive SKR/Holevo tables, or run the UAV optimizer unless an essential input is genuinely unavailable.**
+
+Check whether the data belong to the historical 0.30 m receiver or the 0.55 m target configuration.
+
+Never combine incompatible physical configurations.
+
+## 3. Establish what transmittance data actually exist
+
+This is a mandatory first step.
+
+Distinguish the following quantities:
+
+**A. Instantaneous or sub-channel transmittance**
+
+`eta_i`
+
+Represents the physical transmissivity of a channel realization or a short-duration sub-channel.
+
+**B. Estimated package transmittance**
+
+`T_hat_i`
+
+Obtained by estimating the channel gain from Alice–Bob measurement data.
+
+**C. Position-dependent effective transmittance**
+
+`T_eff(q) = E[sqrt(eta) | q]^2`
+
+Represents an effective fading channel at UAV position q.
+
+**D. Cloud-attenuated transmittance**
+
+The transmissivity after applying the moving-cloud attenuation model.
+
+These are not interchangeable.
+
+Inspect whether actual Alice–Bob quadrature samples, instantaneous transmittance realizations, or only precomputed channel moments are available.
+
+Choose the highest-fidelity data source actually available.
+
+### Measurement-based estimation
+
+If paired Alice–Bob quadrature measurements exist, implement the package-level transmittance estimator consistent with Ruppert et al., Eq. (4)–(8).
+
+For the Gaussian-modulated normalization used in that reference:
+
+`C_hat_MB,i = mean(M_s * B_s)`
+
+`T_hat_i = (C_hat_MB,i / V)^2`
+
+Verify whether the detector scaling, channel model, and normalization in the current repository match this expression.
+
+Since this project uses 256-point Maxwell–Boltzmann-shaped discrete modulation, do not automatically treat a Gaussian-modulated estimator as valid without checking the appropriate covariance/gain model.
+
+Estimate measurement uncertainty where supported.
+
+### Model-based fallback
+
+If Alice–Bob samples are unavailable but instantaneous channel realizations can be generated using an existing validated channel distribution, perform a separate, reproducible model-based simulation.
+
+Use an explicit random seed and clearly label the results as simulated rather than measured.
+
+If only `T_eff(q)` is available, analyze it as a **position-dependent effective-channel proxy**.
+
+Do not call it an instantaneous transmittance or claim that genuine Ruppert-style package estimation has been implemented.
+
+Report missing inputs required for the full method.
+
+## 4. Define the temporal package size
+
+Ruppert et al. assume that channel transmittance is approximately constant within an individual package.
+
+The existing UAV simulation uses:
+
+`Delta_t = 1 s`
+
+However, a 1-second UAV time slot is not automatically equivalent to one quasi-static optical channel package.
+
+Investigate the channel coherence/stability timescale supported by the existing model.
+
+If sufficient data exist, subdivide each UAV slot into smaller channel packages.
+
+For each package i, record:
+
+- Package ID.
+- Start/end time.
+- UAV position.
+- Link distance.
+- Zenith angle.
+- Transmittance estimate or physical realization.
+- Estimation uncertainty, where available.
+- Cloud attenuation.
+- Blockage/rejection status.
+- Number of transmitted signals.
+- Number of parameter-estimation signals.
+- Number of retained signals.
+
+If sub-slot dynamics are unavailable, retain the 1-second granularity as a clearly labeled coarse-grained approximation.
+
+Do not invent a physically validated coherence time.
+
+## 5. Compute Tmin and Tmax
+
+This is the first mandatory numerical result.
+
+Calculate transmittance ranges separately for:
+
+### Case A — Clear-sky spatial channel
+
+Transmittance across the UAV operating region, excluding clouds.
+
+### Case B — Binary cloud model
+
+Transmittance of valid, unblocked packages.
+
+Also report excluded packages separately.
+
+### Case C — Continuous cloud attenuation
+
+Transmittance after incorporating the existing CLWC-dependent attenuation.
+
+Report separately:
+
+1. All physically modeled packages.
+2. Operationally accepted packages.
+3. Operationally rejected packages.
+4. Any explicit zero-transmission or erasure states.
+
+For every case, calculate:
+
+- Tmin.
+- Tmax.
+- Mean.
+- Median.
+- Standard deviation.
+- Coefficient of variation.
+- P1, P5, P25, P50, P75, P95, P99 percentiles.
+- Number of packages.
+- Number of retained quantum signals.
+- Difference Tmax - Tmin.
+- Relative variation: 100*(Tmax-Tmin)/Tmax.
+
+Compute both unweighted package statistics and signal-weighted statistics where the number of signals per package differs.
+
+Report whether the range comes from actual trajectories or a static grid inventory.
+
+Do not substitute all grid nodes for the time-dependent signal distribution.
+
+For reference, historical clear-sky results indicated:
+
+`T_eff_min approximately 0.22264575`
+
+`T_eff_max approximately 0.22346671`
+
+These numbers are only regression checks for that specific historical receiver configuration, not expected results for the cloud-attenuated channel or the current target receiver.
+
+## 6. Analyze the empirical transmittance distribution
+
+Using the resulting transmittance dataset:
+
+Generate:
+
+**Figure 1 — Transmittance versus time**
+
+Show how transmittance varies as the UAV moves and clouds evolve.
+
+**Figure 2 — Empirical transmittance histogram**
+
+Plot the number of packages and, separately, the number of quantum signals associated with each transmittance range.
+
+**Figure 3 — Empirical CDF**
+
+Show the cumulative distribution of transmittance.
+
+**Figure 4 — Transmittance versus link distance**
+
+Determine whether transmittance is primarily controlled by link distance or cloud variability.
+
+**Figure 5 — Clear-sky versus cloud-attenuated distributions**
+
+Compare physical channel variability across scenarios.
+
+If observed transmittance values contain extreme outliers or a point mass at zero, report them explicitly rather than silently removing them.
+
+## 7. Propose clustering boundaries
+
+After calculating Tmin and Tmax, compare the following candidate methods.
+
+### Method A — Equal-width clustering
+
+Following the equal-width approach used in Hosseinidehaj et al.:
+
+`delta_T = (Tmax - Tmin)/J`
+
+`B_j = [Tmin + (j-1)*delta_T, Tmin + j*delta_T)`
+
+Include Tmax in the final bin.
+
+Evaluate:
+
+`J = 1, 2, 3, 5, 10, 20`
+
+Include larger J only if the observed channel distribution provides a reason.
+
+For J = 3, explicitly print the three interval boundaries using the computed Tmin and Tmax.
+
+### Method B — Equal-frequency clustering
+
+Choose bin boundaries using empirical transmittance quantiles.
+
+Use signal-weighted quantiles when packages contain different numbers of eligible signals.
+
+Do not split identical transmittance observations artificially to achieve equal counts.
+
+Report the effective number of nonempty clusters.
+
+### Method C — Radial clustering for comparison
+
+Divide the UAV operating region into three radial zones around the HAP ground projection.
+
+For each zone, calculate the actual empirical transmittance distribution encountered along the UAV trajectory.
+
+Use this only as an alternative spatial grouping strategy.
+
+Do not assume that radial clustering and transmittance clustering are identical, especially under moving clouds.
+
+## 8. Evaluate clustering quality
+
+For every clustering policy and J, compute:
+
+- Actual bin boundaries.
+- Number of packages in each cluster.
+- Number of valid signals in each cluster.
+- Minimum and maximum transmittance within each cluster.
+- Mean and standard deviation.
+- Within-cluster transmittance spread.
+- Within-cluster variance of sqrt(eta), where the necessary physical realizations or moments exist.
+- Fraction of total retained signals belonging to each cluster.
+- Number of empty and sparsely populated clusters.
+- Estimated transmittance uncertainty, where available.
+
+Important: clustering based on estimated transmittance may introduce selection bias.
+
+Do not assume that the actual transmissivity of every package must fall inside the bin defined by its estimated transmittance.
+
+Where uncertainty is available, assess whether the proposed bins are meaningfully distinguishable at the available measurement precision.
+
+Determine whether the clustering meaningfully reduces within-cluster fading variation.
+
+Do not optimize J merely to maximize the percentage of spatial variance explained.
+
+## 9. Recommend initial clustering
+
+Produce a comparison table:
+
+| Method | J | Tmin | Tmax | Minimum signals/cluster | Maximum within-cluster variation | Empty clusters | Assessment |
+|---|---:|---:|---:|---:|---:|---:|---|
+
+Recommend:
+
+1. One preferred initial clustering scheme.
+2. Its precise numerical boundaries.
+3. A simpler baseline, including J = 1.
+4. At least one finer alternative for later sensitivity analysis.
+
+Explain the trade-off:
+
+- Fewer clusters increase the number of accumulated signals per cluster.
+- More clusters can reduce within-cluster channel fluctuations.
+- Excessively fine clustering may lead to insufficient samples for finite-size parameter estimation.
+
+**Do not claim that the recommended J maximizes finite-size SKR.**
+
+This phase has not yet performed the corresponding finite-size security analysis.
+
+If data are insufficient to recommend a defensible J, report this explicitly.
+
+## 10. Required deliverables
+
+Create a new independent diagnostic directory:
+
+`uav_cvqkd_optimization/diagnostics/transmittance_cluster_design/`
+
+Outputs:
+
+- `report_vi.md`
+- `input_manifest.json`
+- `transmittance_statistics.csv`
+- `package_transmittance.csv`
+- `transmittance_histogram.csv`
+- `cluster_boundaries.csv`
+- `cluster_comparison.csv`
+- `cluster_assignments.csv`
+- `recommendation.json`
+- Figures in PNG and PDF.
+- `verification.json`
+- Reproducible implementation and tests.
+
+The report must answer:
+
+**Q1.** What are Tmin and Tmax for the physical or estimated channel data?
+
+**Q2.** How different are clear-sky and dynamic-cloud transmittance distributions?
+
+**Q3.** What are the exact transmittance boundaries for J = 3?
+
+**Q4.** How many actual signal packages and retained signals fall into each cluster?
+
+**Q5.** Is splitting into three clusters justified by the observed distribution?
+
+**Q6.** Would clustering by radial distance produce similar groups?
+
+**Q7.** Which inputs are still needed to implement genuine measurement-based Ruppert-style clustering?
+
+## 11. Strict constraints
+
+- No modifications to original QKD/SKR/Holevo code.
+- No modifications to cloud generation or cloud data.
+- No modifications to UAV trajectory optimizers.
+- Do not overwrite existing results.
+- Reuse existing validated artifacts.
+- Do not mix receiver configurations.
+- Do not fabricate measurements or physical parameters.
+- Do not silently exclude low-transmittance observations.
+- Maintain exact signal-count accounting.
+- Validate bin assignments and boundaries.
+- Report any missing data or assumptions.
+
+**Stop after completing Tmin/Tmax analysis, empirical distribution analysis, clustering comparisons, and the recommended cluster boundaries.**
+
+Do not implement cluster-level finite-size key optimization yet.
+
+The next research phase will compute effective transmittance, effective excess noise, and finite-size key yield for each cluster using the original channel moments and an appropriate security analysis.

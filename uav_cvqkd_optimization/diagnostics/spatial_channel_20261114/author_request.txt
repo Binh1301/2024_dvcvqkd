@@ -1,0 +1,161 @@
+# TASK: Analyze spatial variation of CV-QKD channel parameters over the 2 km × 2 km UAV operating area
+
+## 1. Objective
+
+Analyze how the HAP–UAV CV-QKD channel parameters vary across the existing 2 km × 2 km UAV operating area.
+
+The goal is to determine:
+
+1. How much the effective channel transmittance \(T_{\mathrm{eff}}(\mathbf q)\) varies with UAV position.
+2. How the channel noise parameters, including \(\omega(\mathbf q)\) and excess noise \(\xi(\mathbf q)\), vary spatially.
+3. Whether positions at the same radial distance from the HAP ground projection have identical channel parameters.
+4. Whether the spatial variation is sufficiently small to justify grouping positions into channel clusters.
+5. How many channel clusters would be reasonable for subsequent cumulative finite-size analysis.
+
+This task is strictly **diagnostic**. Do not modify the existing QKD model, finite-size formulas, cloud model, optimization algorithms, or their results.
+
+## 2. Inspect the existing implementation
+
+First, inspect the project and identify:
+
+- The HAP and UAV coordinates and altitudes.
+- The definition of the 2 km × 2 km operating region.
+- The existing 50 × 50 spatial grid, if applicable.
+- The formulas used to compute effective transmittance.
+- The definitions of \(\omega\), excess noise, and other channel parameters.
+- The current lookup-table generation workflow.
+- Any stored numerical results that can be reused.
+
+Clearly distinguish physical channel parameters from optimized modulation parameters \(\nu\) and \(V_A\).
+
+Do not invent missing parameters or silently assume constant noise.
+
+## 3. Spatial channel analysis
+
+Evaluate all existing grid positions across the 2 km × 2 km region.
+
+For each position \(\mathbf q=(x,y)\), record, where available:
+
+- Horizontal radial distance from the HAP projection.
+- HAP–UAV link distance.
+- Zenith angle.
+- \(T_{\mathrm{eff}}(\mathbf q)\).
+- \(\omega(\mathbf q)\).
+- Excess noise \(\xi(\mathbf q)\).
+- Optimized \(\nu^*(\mathbf q)\).
+- Optimized \(V_A^*(\mathbf q)\).
+- Asymptotic SKR \(R_{\mathrm{asy}}^*(\mathbf q)\).
+
+Use the existing clear-sky channel model as the primary analysis. Keep cloud-induced attenuation and blockage as a separate diagnostic, if needed.
+
+For every parameter, report:
+
+- Minimum and maximum.
+- Mean and standard deviation.
+- Absolute variation.
+- Relative variation (%) from the HAP projection.
+- Relative variation (%) across the entire region.
+
+Pay particular attention to the difference between values at the center, edge midpoints, and corners of the operating area.
+
+## 4. Radial symmetry analysis
+
+Investigate whether the channel parameters depend only on the radial distance
+
+\[
+r(\mathbf q)=\|\mathbf q-\mathbf q_{\mathrm{HAP}}\|.
+\]
+
+Compare positions with equal or approximately equal radial distances.
+
+Quantify the maximum and mean discrepancies within radial-distance groups.
+
+Determine whether the spatial channel is radially symmetric under the existing clear-sky assumptions.
+
+If symmetry is observed, explain which physical assumptions produce it and identify whether cloud effects would break that symmetry.
+
+## 5. Channel clustering feasibility
+
+Analyze the distribution of \(T_{\mathrm{eff}}(\mathbf q)\).
+
+Evaluate candidate cluster counts:
+
+\[
+J\in\{1,2,3,5,10,20,30,50\}.
+\]
+
+For each \(J\), initially use equal-width transmittance bins over the actual observed range \([T_{\min},T_{\max}]\).
+
+Report:
+
+- The transmittance interval of each cluster.
+- Number of grid points in each cluster.
+- Minimum and maximum transmittance within each cluster.
+- Maximum relative transmittance variation within each cluster.
+- Variation of \(\omega\) and excess noise within each cluster.
+- Number of empty or sparsely populated clusters.
+
+Also compare equal-width and equal-frequency binning.
+
+Important: Grid-point counts are not equivalent to transmitted-signal counts. Do not use the number of grid cells as a substitute for the number of signals collected along an actual UAV trajectory.
+
+If a representative trajectory and signal rate are available, separately estimate the accumulated signals per cluster and the corresponding illustrative finite-size penalty using the existing penalty model.
+
+Do not claim that a cluster count is finite-size optimal without evaluating the actual signal allocation and key yield.
+
+## 6. Required figures
+
+Generate publication-quality PNG and PDF figures:
+
+**Figure 1 — Spatial channel parameter maps**
+
+- Effective transmittance heatmap.
+- Excess-noise heatmap.
+- \(\omega\) heatmap, if defined.
+- Optimized asymptotic SKR heatmap.
+
+**Figure 2 — Radial channel variation**
+
+Plot \(T_{\mathrm{eff}}\), \(\omega\), excess noise, and asymptotic SKR against radial distance.
+
+**Figure 3 — Channel clustering**
+
+Show how the 2 km × 2 km region is divided into clusters for \(J=5,10,20,30\).
+
+**Figure 4 — Intra-cluster variation**
+
+Plot maximum relative transmittance variation, noise variation, and cluster population against \(J\).
+
+Do not fabricate unavailable data.
+
+## 7. Deliverables
+
+Create a separate diagnostic directory containing:
+
+1. A detailed Vietnamese Markdown report.
+2. CSV data for all analyzed grid positions.
+3. CSV summary statistics for all channel parameters.
+4. CSV comparison of candidate clustering configurations.
+5. PNG and PDF figures.
+6. A recommendation for a suitable initial range of cluster counts.
+
+The final report must explicitly answer:
+
+- How much does \(T_{\mathrm{eff}}\) vary across the 2 km × 2 km region?
+- Is \(\omega\) actually position-dependent in the current implementation?
+- Is the channel radially symmetric?
+- Are 20 or 30 clusters unnecessarily fine?
+- Would 3–5 clusters already capture most of the spatial channel variation?
+- Which cluster count provides the best trade-off between channel homogeneity and expected signal accumulation, and which additional data would be required to establish this quantitatively?
+
+## 8. Constraints
+
+- Reuse existing channel models and numerical data.
+- Do not overwrite existing outputs.
+- Do not modify QKD or finite-size equations.
+- Do not modify trajectory optimization algorithms.
+- Do not introduce new physical assumptions without explicitly reporting them.
+- Add diagnostic tests where appropriate.
+- Report all executed commands, output paths, and validation results.
+
+The main objective is to determine whether channel clustering is physically meaningful for the existing HAP–UAV system **before modifying the finite-size key-generation model**.

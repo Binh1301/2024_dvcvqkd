@@ -1,0 +1,356 @@
+# TASK: Evaluate Channel Clustering and Cumulative Finite-Size CV-QKD Under Dynamic Gaussian Clouds
+
+## 1. Objective
+
+Implement an independent numerical experiment to evaluate channel clustering for the existing HAP–UAV CV-QKD system under the previously developed dynamic Gaussian cloud model.
+
+The experiment should follow the channel clusterization principles in:
+
+1. Ruppert et al., *Fading channel estimation for free-space continuous-variable secure quantum communication* (2020).
+2. Hosseinidehaj et al., *Composable finite-size effects in free-space CV-QKD systems* (2021).
+
+The central research question is:
+
+**Can channel clustering improve the accumulated finite-size secret key yield when the UAV experiences time-varying cloud attenuation and blockage?**
+
+Do not modify the original QKD model, cloud simulation, optimization algorithms, or published numerical results.
+
+This is an independent diagnostic experiment, not a claim of composable security for discrete-modulated CV-QKD.
+
+## 2. Reuse the existing system and cloud model
+
+Inspect the repository and reuse the existing physical models and numerical artifacts.
+
+System:
+
+- HAP altitude: 20 km.
+- UAV altitude: 1 km.
+- Horizontal operating region: 2 km × 2 km.
+- Native clear-sky lookup grid: 51 × 51 nodes, if using the historical configuration.
+- Cloud field: 50 × 50 cells, each 40 m × 40 m.
+- Slot duration: Δt = 1 s.
+- Cloud velocity: (-5, 0) m/s.
+- Simulation duration: 1,000 slots, if the existing 1,000 cloud frames are available.
+
+Cloud model:
+
+- Spatially correlated multiscale Gaussian field.
+- Temporally evolving Gaussian field.
+- Cloud liquid water content (CLWC).
+- CLWC-dependent optical attenuation.
+- Previously implemented binary blockage classification.
+
+Reuse the **existing 1,000 cloud frames**, CLWC values, attenuation maps, and transmittance artifacts wherever available.
+
+Do not regenerate the stochastic cloud field if the validated frames already exist.
+
+Verify that the clear-sky QKD lookup and cloud attenuation datasets correspond to compatible physical configurations.
+
+Important: The historical lookup with receiver aperture 0.30 m is not automatically interchangeable with the current 0.55 m target configuration. Report any mismatch and never silently combine incompatible datasets.
+
+## 3. Construct the time-varying channel
+
+For each UAV position q_k and time slot k, identify:
+
+- Clear-sky transmittance statistics.
+- Cloud-induced attenuation A_k(q_k), in dB.
+- Cloud transmission factor.
+- Total instantaneous or slot-averaged transmittance, depending on available data.
+- Cloud blockage status.
+- Corresponding channel noise statistics, when supported by the existing model.
+
+For an available cloud attenuation value, define the cloud transmission factor as:
+
+\[
+\tau_{c,k}(\mathbf q_k)=10^{-A_k(\mathbf q_k)/10}.
+\]
+
+If the original clear-sky model provides instantaneous channel realizations \(\eta_{\mathrm{clear},k}\), the cloud-attenuated transmissivity may be evaluated as:
+
+\[
+\eta_k=\eta_{\mathrm{clear},k}\tau_{c,k},
+\]
+
+provided that this multiplication is consistent with the original channel model.
+
+If only clear-sky statistical moments are available, do not treat \(T_{\mathrm{eff}}(\mathbf q_k)\) as a physical instantaneous realization.
+
+Clearly distinguish:
+
+- Instantaneous transmittance.
+- Slot-averaged transmittance.
+- Clear-sky effective transmittance.
+- Group-level effective transmittance.
+
+Do not double-count atmospheric fading or cloud attenuation.
+
+If the source model supports conditional independence between clear-sky fading and cloud attenuation, document that assumption explicitly.
+
+## 4. Compare three channel scenarios
+
+Use identical cloud frames, initial conditions, and physical parameters.
+
+### Scenario A — Clear-sky baseline
+
+Use the original clear-sky QKD channel.
+
+Ignore cloud attenuation and blockage.
+
+Purpose: quantify whether spatial channel variation alone justifies clustering.
+
+### Scenario B — Binary cloud blockage
+
+Use the existing binary blockage indicator.
+
+\[
+z_k(\mathbf q_k)=1-b_k(\mathbf q_k).
+\]
+
+Blocked slots contribute zero valid key-generation signals.
+
+For non-blocked slots, use the clear-sky channel model, consistent with the binary approximation.
+
+Do not count blocked slots as low-transmittance samples in the retained key-generation dataset.
+
+Purpose: determine whether clustering offers any meaningful advantage when clouds act only as binary erasures.
+
+### Scenario C — Continuous cloud attenuation with blockage
+
+Use the existing continuous CLWC-dependent cloud attenuation model.
+
+The available channel transmittance varies over time due to cloud attenuation.
+
+Apply the established blockage or operational cutoff criterion separately.
+
+Retain the physically computed attenuation and distinguish:
+
+1. Physically positive transmittance.
+2. Operationally rejected signals.
+3. Signals retained for key generation.
+
+Do not assume that a positive-transmittance channel is physically equivalent to a zero-transmission channel merely because an SKR threshold is crossed.
+
+If the blockage threshold has not been validated for the exact QKD configuration, report this limitation and perform threshold-sensitivity analysis rather than inventing a cutoff.
+
+This scenario is the main experiment.
+
+## 5. Implement clustering following the literature
+
+Cluster the retained channel data according to the estimated transmittance of individual sub-channels or short measurement packages, following Ruppert et al. and Hosseinidehaj et al.
+
+If only one channel value per 1-second slot is available, use it as a coarse-grained proxy and explicitly report that the experiment is not yet equivalent to package-level channel estimation.
+
+First investigate:
+
+\[
+J\in\{1,2,3,5,10,20,30,50\}.
+\]
+
+Compare:
+
+- Equal-width transmittance binning.
+- Equal-frequency binning.
+- No clustering, J = 1.
+
+Use the observed transmittance range for diagnostic equal-width binning.
+
+Do not divide the 2 km × 2 km physical area into equal-area regions.
+
+Clustering must be based on channel conditions, not geographical position alone.
+
+For each configuration, record the full cluster boundaries, assignments, and valid-signal counts.
+
+## 6. Calculate effective channel parameters for each cluster
+
+Follow Eq. (20)–(21) of Hosseinidehaj et al. (2021).
+
+For cluster j:
+
+\[
+T_{f,j}=\langle\sqrt{\eta}\rangle_j^2.
+\]
+
+The fading variance is:
+
+\[
+\operatorname{Var}_j(\sqrt{\eta})
+=
+\langle\eta\rangle_j-
+\langle\sqrt{\eta}\rangle_j^2.
+\]
+
+For signal-weighted simulation data, calculate:
+
+\[
+\langle\sqrt{\eta}\rangle_j
+=
+\frac{\sum_{i\in\mathcal C_j}w_i\sqrt{\eta_i}}
+{\sum_{i\in\mathcal C_j}w_i}.
+\]
+
+Here, w_i is the actual number of eligible signals contributed by sample or sub-channel i.
+
+If only per-position fading moments are available, calculate the corresponding grouped moments from the stored moment data instead of substituting effective transmittance for instantaneous transmittance.
+
+Where the physical noise definitions are compatible, evaluate the cluster-level noise using the fading-noise relation in Hosseinidehaj et al.:
+
+\[
+T_{f,j}\xi_{f,j}
+=
+\operatorname{Var}_j(\sqrt{\eta})(V-1)
++\langle\eta\xi_\eta\rangle_j.
+\]
+
+Check the noise referencing convention, detector-noise treatment, modulation variance, and normalization before using this equation.
+
+If the existing discrete-modulation model does not support a consistent evaluation of this expression, flag the missing quantity rather than fabricating a value.
+
+Keep modulation settings fixed across a pooled block unless a justified cluster-specific processing scheme is implemented.
+
+## 7. Evaluate signal accumulation and finite-size performance
+
+For each actual UAV trajectory Q, calculate the number of valid key-generation signals belonging to cluster j:
+
+\[
+n_j(K)=
+\sum_{k=1}^{K}
+m_k\mathbf 1\{k\in\mathcal C_j\}.
+\]
+
+Use the actual signal rate, parameter-estimation allocation, and blockage status when available.
+
+Do not replace signal counts with the number of occupied grid cells.
+
+Evaluate two clearly separated outputs:
+
+### A. Physical channel-clustering diagnostics
+
+Calculate:
+
+- Effective transmittance of each cluster.
+- Fading variance within each cluster.
+- Effective noise where supported.
+- Number of valid signals.
+- Number of rejected signals.
+- Distribution of samples across clusters.
+
+This stage does not require a finite-size security claim.
+
+### B. Illustrative finite-size key-performance comparison
+
+Use the existing finite-size approximation only as a performance surrogate, with a clearly stated security-budget allocation across clusters.
+
+Compare this surrogate with the structural finite-size formula in Hosseinidehaj et al. (2021).
+
+Do not automatically apply the Gaussian-modulated composable proof to the 256-point Maxwell–Boltzmann discrete-modulated protocol.
+
+In particular, do not label a result as composably secure unless the exact finite-size assumptions and required security quantities have been established for the implemented protocol.
+
+Report the resulting approximate key yield and time-averaged key rate separately.
+
+Empty clusters must have zero key yield.
+
+Avoid double counting the same signals in multiple clusters.
+
+## 8. UAV trajectory experiments
+
+Use available, physically matched trajectories from the existing optimization workflow.
+
+If compatible trajectories are available, compare:
+
+- Stationary UAV.
+- SKR-Greedy.
+- Energy-Aware Greedy.
+- Pareto DP.
+
+Keep the trajectory, cloud realizations, and mission duration identical across different clustering configurations for a fair comparison.
+
+Do not use stored trajectories from incompatible receiver or QKD configurations.
+
+If compatible trajectories are unavailable, create a separate, explicitly labeled illustrative experiment using deterministic trajectories (stationary, horizontal traverse, circular movement).
+
+Do not present illustrative paths as outputs of the original optimizers.
+
+For each trajectory, evaluate how cloud motion changes the sequence of channel conditions and accumulated signal counts.
+
+## 9. Sensitivity analysis
+
+Investigate the effects of:
+
+1. Number of clusters J.
+2. Equal-width versus equal-frequency binning.
+3. Signal transmission rate f_s.
+4. Parameter-estimation fraction.
+5. Mission duration K.
+6. Cloud attenuation and blockage.
+7. Cluster occupancy.
+8. Security-budget allocation, where supported.
+
+Determine whether increasing J produces:
+
+- Lower within-cluster fading variance.
+- Lower effective noise.
+- Smaller signal blocks.
+- Larger finite-size penalties.
+- Higher or lower accumulated key yield.
+
+If J = 1 performs as well as or better than larger J, report this result explicitly.
+
+Do not force clustering to appear beneficial.
+
+## 10. Required figures
+
+Generate publication-quality figures in PNG and PDF.
+
+**Figure 1:** Time evolution of cloud attenuation and channel transmittance along the UAV trajectory.
+
+**Figure 2:** Histogram of retained channel transmittance and cluster boundaries for J = 3, 5, 10, 20.
+
+**Figure 3:** Effective transmittance and fading variance of each cluster.
+
+**Figure 4:** Number of accumulated valid signals per cluster.
+
+**Figure 5:** Total approximate finite-size key yield versus J, for all three channel scenarios.
+
+**Figure 6:** Trade-off between within-cluster fading variance and finite-size penalty.
+
+Use consistent units and explain whether each plotted transmittance is instantaneous, averaged, or effective.
+
+## 11. Expected deliverables
+
+Create a separate diagnostic directory containing:
+
+- Vietnamese technical report.
+- Reproducible Python implementation.
+- Configuration file and input manifest.
+- Per-slot channel data in CSV/NPZ.
+- Cluster assignments and cluster statistics.
+- Per-cluster accumulated signal counts.
+- Comparative finite-size results, if the required data exist.
+- Figures in PNG and PDF.
+- Automated tests and verification report.
+
+The report must explicitly answer:
+
+1. Under clear-sky conditions, is clustering necessary?
+2. Under binary cloud blockage alone, does clustering improve finite-size key yield?
+3. Does continuous cloud attenuation create enough transmittance variation to justify clustering?
+4. How different are the results for J = 1, 3, 5, 10, 20?
+5. What cluster count maximizes the approximate key yield for each tested trajectory?
+6. Is the improvement caused by reduced fading noise, better signal accumulation, or both?
+7. Which parts of the result remain approximate and require a discrete-modulation security proof?
+
+## 12. Constraints and validation
+
+- Preserve all existing project files and validated results.
+- Reuse validated 1,000-frame cloud data.
+- Never overwrite historical outputs.
+- Do not modify QKD/SKR/Holevo implementations.
+- Do not modify the cloud generator.
+- Do not modify P1/P2 optimizers.
+- Avoid unverified receiver-configuration mixing.
+- Record all assumptions, parameter values, and numerical seeds.
+- Add tests for bin boundaries, signal accounting, effective-moment aggregation, zero-signal clusters, and reproducibility.
+- Report numerical validation results and any unresolved dependencies.
+
+**Final requirement:** Before recommending a clustering model for the paper, demonstrate quantitatively whether channel clustering improves finite-size performance compared with J = 1 under the existing moving-cloud model.
