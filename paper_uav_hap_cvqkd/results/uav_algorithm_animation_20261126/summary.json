@@ -1,0 +1,77 @@
+{
+  "missions": [
+    {
+      "name": "Stationary UAV",
+      "operational_time_s": 175.0,
+      "energy_used_j": 239794.1274781048,
+      "remaining_j": 205.87252189519631,
+      "distance_traveled_m": 0.0,
+      "unblocked_time_s": 135.0,
+      "average_distance_to_center_m": 921.954445729289,
+      "final_xy": [
+        300.0,
+        400.0
+      ]
+    },
+    {
+      "name": "Distance-Greedy",
+      "operational_time_s": 180.0,
+      "energy_used_j": 239371.13647213855,
+      "remaining_j": 628.8635278614615,
+      "distance_traveled_m": 921.9544457292891,
+      "unblocked_time_s": 102.83325385041806,
+      "average_distance_to_center_m": 64.92119771645281,
+      "final_xy": [
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "name": "Energy-Greedy",
+      "operational_time_s": 257.0,
+      "energy_used_j": 239841.23369791693,
+      "remaining_j": 158.7663020830687,
+      "distance_traveled_m": 5540.7902601281,
+      "unblocked_time_s": 199.09168296250468,
+      "average_distance_to_center_m": 1029.3302830090074,
+      "final_xy": [
+        6.80259001701239,
+        1718.7061562388153
+      ]
+    },
+    {
+      "name": "Energy-Aware Distance Greedy",
+      "operational_time_s": 252.0,
+      "energy_used_j": 239848.66580433768,
+      "remaining_j": 151.33419566233067,
+      "distance_traveled_m": 4720.309495175595,
+      "unblocked_time_s": 203.6994378952144,
+      "average_distance_to_center_m": 70.52687189203748,
+      "final_xy": [
+        1004.731213508683,
+        1005.2864301068192
+      ]
+    }
+  ],
+  "v_me_m_s": 21.55949517559582,
+  "hover_power_w": 1370.2521570177464,
+  "minimum_power_w": 933.2343723654385,
+  "simulated_final_time_s": 257,
+  "video_seconds": 42,
+  "FPS": 30,
+  "frame_count": 1260,
+  "cloud_source": "results/cloud_panorama_16km_20261115_v2/panorama.npz",
+  "cloud_sha256": "f553ffcd0cfe55730959ecfaf76bff1aeb6f69ca5be7f2c737ba56784e264f4e",
+  "cloud_motion": "Shared frozen reference, -5m/s, no wrapping",
+  "valid_time_method": "Exact residence in piecewise-constant advected screen cells along each linear leg",
+  "candidate_count": 82,
+  "finite_size_key_results": null,
+  "algorithm_ranking": null,
+  "QKD_or_channel_evaluator_executed": false,
+  "producer_hashes": {
+    "scripts/make_uav_algorithm_animation.py": "6e54e8823a5ad438c96def940758e6648050658c808f66d8048ff19368f005ca",
+    "src/uav_algorithm_animation.py": "4f17952670ae629f3c351b331fd1a262456c2156b02d61293c3d767a05c49e24"
+  },
+  "frozen_actual_sha256": "df83ea63af3b475ecca03a44d22d3240ab24d695ff0ebef31f0cd6747db78c15",
+  "scope": "ILLUSTRATIVE_CONSTANT_SPEED_POLICY_DEMONSTRATION_NOT_PUBLICATION_EVALUATION"
+}

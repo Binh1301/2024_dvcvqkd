@@ -1,0 +1,88 @@
+{
+  "uav": {
+    "side_m": 2000.0,
+    "dt_s": 1.0,
+    "energy_j": 240000.0,
+    "vmax_m_s": 35.0,
+    "initial_xy": [
+      300.0,
+      400.0
+    ],
+    "center_xy": [
+      1000.0,
+      1000.0
+    ],
+    "uav_altitude_m": 1000.0,
+    "hap_altitude_m": 20000.0,
+    "cloud_screen_altitude_m": 2000.0,
+    "wind_x_m_s": -5.0,
+    "lambda_energy": 1.0,
+    "directions": 16
+  },
+  "cloud": {
+    "p": 0.002,
+    "P": 0.05,
+    "nx": 50,
+    "ny": 50,
+    "width_m": 2000.0,
+    "height_m": 2000.0,
+    "u": 5,
+    "dt_s": 1.0,
+    "vx_m_s": -5.0,
+    "vy_m_s": 0.0,
+    "duration_s": 1000.0,
+    "seed": 20261111,
+    "threshold_mode": "coverage",
+    "gamma": null,
+    "target_coverage": 0.3,
+    "blur_sigma_cells": 1.0,
+    "blur_radius_cells": 4,
+    "normalization": "reference_minmax"
+  },
+  "protocol": {
+    "mission_slots": 1000,
+    "lambda_edg": 1.0,
+    "lambda0": 1.0
+  },
+  "cloud_source": "results/cloud_avoidance_experiment/data/cloud_fields.npz",
+  "cloud_sha256": "5614af01e04ec742b556b78904da7b583e0e5b480b6f488b88670c391cf70a0b",
+  "experiment": {
+    "cloud_config": "configs/ibrahim_cloud_demo.json",
+    "continuous_config": "configs/ibrahim_continuous_attenuation.json",
+    "scenarios": [
+      {
+        "name": "cloud_light",
+        "label": "Cloud-Light",
+        "target_coverage": 0.2
+      },
+      {
+        "name": "cloud_medium",
+        "label": "Cloud-Medium",
+        "target_coverage": 0.5
+      },
+      {
+        "name": "cloud_heavy",
+        "label": "Cloud-Heavy",
+        "target_coverage": 0.8
+      }
+    ],
+    "lambda_energy": 1.0,
+    "signals_per_slot": null,
+    "cloud_animation_stride": 10,
+    "trajectory_animation_stride": 2,
+    "gif_fps": 10,
+    "trajectory_dpi": 75,
+    "continuous_mapping": "L0 times Algorithm1 reference-normalized blurred noise; uncalibrated CLWC-unit adapter, shared by all scenarios",
+    "thickness_model": "Existing fixed reference slab; Algorithm1 blurred/normalized relative thickness also saved",
+    "communication_sampling": "One completed slot gated by actual endpoint M(t_k,q_k), k>=1; no contribution at initial state or after termination",
+    "availability_assumption": "M=1 blocks valid communication regardless of positive physical T_cloud; not a universal physical extinction claim"
+  },
+  "D_ref_m": 2828.42712474619,
+  "E_ref_j": 1370.2521570177464,
+  "action_energy": "dt*P(norm(q_next-q)/dt), constant speed; no LCE",
+  "tie_break": "primary objective tolerance1e-10; center distance tolerance1e-10; candidate index",
+  "communication": "M(t_j,q_j) at actual arrival j=k+1; completed-slot endpoint proxy, no continuous service claim",
+  "energy_parameter_conflict": "Existing physical coefficients preserved; task small-power set lacks configuration",
+  "finite_size_key_evaluation": "NOT_RUN",
+  "publication_status": "DIAGNOSTIC_ONLY"
+}

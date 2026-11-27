@@ -202,3 +202,63 @@ def motion_diagnostic(config):
             "measured_x_displacement_after_8s_m": measured,
             "expected_x_displacement_after_8s_m": expected,
             "metric": "centroid, not peak; linear interpolation broadens the pulse"}
+
+
+def gaussian_sequence(config):
+    """Reuse Algorithm1 unchanged; raw noise, blur and normalization stay separate."""
+    simulator = CloudSimulator(config)
+    count = round(config.duration_s / config.dt_s) + 1
+    fields = {name: np.empty((count, *config.shape))
+              for name in ('raw_noise', 'blurred_noise', 'intensity')}
+    for k in range(count):
+        frame = simulator.frame() if k == 0 else simulator.step()
+        for name in fields:
+            fields[name][k] = getattr(frame, name)
+    return fields
+
+
+def fixed_coverage_masks(raw_sequence, targets=(.2, .5, .8)):
+    """Threshold the pre-blur Gaussian, once calibrated against frame0 per scenario."""
+    raw = np.asarray(raw_sequence)
+    if raw.ndim != 3 or min(raw.shape)<1 or not np.isfinite(raw).all():
+        raise ValueError('Finite [time,y,x] raw Gaussian sequence required')
+    thresholds = np.array([coverage_threshold(raw[0], target) for target in targets])
+    masks = (raw[None, ...] > thresholds[:, None, None, None]).astype(np.uint8)
+    return thresholds, masks
+
+
+def gaussian_sequence_diagnostics(raw_sequence, config):
+    """Read-only periodic spatial and consecutive-frame Pearson/RMS diagnostics.
+
+    These discrete-grid statistics do not establish meteorological validation
+    or continuous/differentiable sample paths.
+    """
+    raw = np.asarray(raw_sequence)
+    if raw.ndim != 3 or raw.shape[1:] != config.shape or not np.isfinite(raw).all():
+        raise ValueError('Finite Gaussian sequence on configured grid required')
+
+    def correlation(a, b):
+        a, b = a-a.mean(), b-b.mean()
+        denominator = np.sqrt(np.sum(a*a)*np.sum(b*b))
+        return float(np.sum(a*b)/denominator) if denominator > 0 else None
+
+    rows = []
+    for k, field in enumerate(raw):
+        row = dict(time_slot=k, time_s=k*config.dt_s, gaussian_mean=float(field.mean()),
+                   gaussian_std=float(field.std()),
+                   spatial_x_1cell=correlation(field, np.roll(field, 1, axis=1)),
+                   spatial_y_1cell=correlation(field, np.roll(field, 1, axis=0)),
+                   spatial_x_5cells=correlation(field, np.roll(field, 5, axis=1)),
+                   spatial_y_5cells=correlation(field, np.roll(field, 5, axis=0)),
+                   temporal_lag1=None, advected_lag1=None, increment_rms=None,
+                   update_residual_rms=None)
+        if k:
+            previous = raw[k-1]
+            advected = advect_periodic(previous, vx_m_s=config.vx_m_s, vy_m_s=config.vy_m_s,
+                dt_s=config.dt_s, dx_m=config.width_m/config.nx, dy_m=config.height_m/config.ny)
+            row.update(temporal_lag1=correlation(field, previous),
+                       advected_lag1=correlation(field, advected),
+                       increment_rms=float(np.sqrt(np.mean((field-previous)**2))),
+                       update_residual_rms=float(np.sqrt(np.mean((field-(1-config.p)*advected)**2))))
+        rows.append(row)
+    return rows

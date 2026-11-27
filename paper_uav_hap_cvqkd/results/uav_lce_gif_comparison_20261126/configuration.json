@@ -1,0 +1,37 @@
+{
+  "simulation": {
+    "side_m": 2000.0,
+    "dt_s": 1.0,
+    "energy_j": 240000.0,
+    "vmax_m_s": 35.0,
+    "initial_xy": [
+      300.0,
+      400.0
+    ],
+    "center_xy": [
+      1000.0,
+      1000.0
+    ],
+    "uav_altitude_m": 1000.0,
+    "hap_altitude_m": 20000.0,
+    "cloud_screen_altitude_m": 2000.0,
+    "wind_x_m_s": -5.0,
+    "lambda_energy": 1.0,
+    "directions": 16
+  },
+  "fps": 10,
+  "frame_stride": 1,
+  "cloud_source": "C:\\Users\\HP\\Documents\\GitHub\\2024_dvcvqkd\\paper_uav_hap_cvqkd\\results\\cloud_panorama_16km_20261115_v2\\panorama.npz",
+  "cloud_source_sha256": "f553ffcd0cfe55730959ecfaf76bff1aeb6f69ca5be7f2c737ba56784e264f4e",
+  "cloud_cell_m": 40,
+  "cloud_units": "clwc_g_m3 converted to mg/m3 for display",
+  "energy_method": "Continuous lower convex envelope of inherited P(v) on [0,vmax]",
+  "profile": "Nonnegative collinear speeds; hover first then fly at tangent speed below tangent; constant speed above",
+  "omitted_physics": "Acceleration, turn, takeoff/landing and communication energy; no 2D loitering optimization",
+  "candidate_rule": "Same inherited deterministic 82 proposals for every independent policy",
+  "tie_rule": "Minimum objective within1e-10; smallest heading change then generation index",
+  "source_power_model": "https://arxiv.org/pdf/1804.02238",
+  "finite_size_evaluation": "NOT_RUN_UNDER_DEVELOPMENT",
+  "selection_uses_cloud": false,
+  "cloud_source_seed": 20261111
+}

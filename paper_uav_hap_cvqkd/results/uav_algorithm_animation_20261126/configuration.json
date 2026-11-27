@@ -1,0 +1,27 @@
+{
+  "side_m": 2000.0,
+  "dt_s": 1.0,
+  "energy_j": 240000.0,
+  "vmax_m_s": 35.0,
+  "initial_xy": [
+    300.0,
+    400.0
+  ],
+  "center_xy": [
+    1000.0,
+    1000.0
+  ],
+  "uav_altitude_m": 1000.0,
+  "hap_altitude_m": 20000.0,
+  "cloud_screen_altitude_m": 2000.0,
+  "wind_x_m_s": -5.0,
+  "lambda_energy": 1.0,
+  "directions": 16,
+  "power_model_source": "https://arxiv.org/pdf/1804.02238",
+  "action_energy": "E_min within the restricted straight constant-speed action: dt*P(d/dt)",
+  "restriction": "No acceleration/turn energy, takeoff/landing or global speed-profile minimization",
+  "tie_break": "Minimum primary cost; smallest heading change; generation index",
+  "link_gate": "Illustrative A>=0.1dB binary screen at2000m, exact in-cell segment residence",
+  "finite_size_evaluation": "NOT_IMPLEMENTED_NOT_RUN",
+  "selection_uses_cloud": false
+}

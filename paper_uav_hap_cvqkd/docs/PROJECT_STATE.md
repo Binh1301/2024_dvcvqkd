@@ -1,5 +1,115 @@
 # Project State
 
+Git distribution scope (2026-11-27): source, tests, configurations and small
+reports are versioned; large generated UAV experiment artifacts remain local.
+See UAV_LOCAL_ARTIFACTS.md before replaying or verifying an artifact package
+from a fresh clone. Historical local validation and lifecycle status are unchanged.
+
+## Current: one-step cloud-mask prediction diagnostic COMPLETE
+
+2026-11-26 EVID-0248/DEC-0229. results/one_step_cloud_prediction_20261126/ contains
+15cases,CSV/NPZ,12uniqueGIFs,validation_report.md,README,source/CSV ZIP and receipts.
+Run existing scripts/make_uav_cloud_aware_gif.py --one-step-prediction. Exact
+current-mask transport by -5m/1s=-.125pixel at40m resolution, before inverse
+HAP-ray rendering; no new Gaussian/coverage/shape change or actual-future input
+to selection. Shared PredictedClear-first/fallback; five objectives/energy/lambda
+and Stationary unchanged. Actual arrival field is rechecked after path generation.
+CURRENTLY_VERIFIED_PASS:108local/108portable tests,3376actions/278062candidates,
+zero predicted-clear-first violations,full final-source replay,1286old files
+preserved,2381GIF frames/timing and decoded-sample QA. MainGIF258frames/slot;
+15genuine anticipation events,all82Clear edge case tested separately. Forecast
+can be wrong and actual Clear counts can worsen; no guaranteed avoidance/key gain.
+Full repo suite/finite-key NOT_RUN. No production-QKD/frozen/security/training/
+test-data/heldout/publication/official baseline/threshold approval change. Existing
+frozen mismatch/E2INCONCLUSIVE/strictPhaseBfalse/UNVALIDATED_SECURITY_MODEL/
+NOT_READY_FOR_PUBLICATION_SCALE_RUNS and ObjectiveC USER_STOPPED remain.
+
+## Current: five-policy greedy diagnostic audit COMPLETE; power-source conflict open
+
+2026-11-26 EVID-0247/DEC-0228. results/five_greedy_audit_20261126/ contains
+15primary cases,24lambda sensitivities,30extra-seed cases,CSV/NPZ,11unique GIFs,
+source/CSV ZIPs,technical_report_vi.md,README and verification. Existing entry:
+scripts/make_uav_cloud_aware_gif.py --five-greedy-audit. Fixed-reference EDG and
+adaptive AEG use pre-decision energy; shared clear-first/finite candidates/ties.
+New requested constant-speed action cost dtP(d/dt); old LCE reproductions remain.
+CURRENTLY_VERIFIED_PASS:94local/94portable tests,3377actions,278144candidates,
+zero clear-first violations,37byte-identical replay outputs,976old files preserved,
+1359GIF frames/timing and sampled visual QA. Full repo suite NOT_RUN.
+Live physical power is1370.252157/933.234372W,vme21.559495m/s,240kJ; source for
+task168.484218/125.990760W,vme10.211690 remains missing. Old175/257slots reconcile;
+no physical coefficients changed. Results are existing-model diagnostics only.
+EG/EDG/AEG often coincide; no superiority claim. Coverage/variance drift retained;
+stationarity/weather calibration unvalidated. Clear-time is an arrival-endpoint
+slot proxy, not continuous service or key length. No full-channel/PE/finite-key,
+production-QKD/frozen/security/training/test-data/heldout/publication/official
+baseline/threshold promotion. Frozen mismatch/E2INCONCLUSIVE/strictPhaseBfalse/
+UNVALIDATED_SECURITY_MODEL/NOT_READY_FOR_PUBLICATION_SCALE_RUNS and ObjectiveC
+USER_STOPPED remain unchanged.
+
+## Current: Algorithm1 binary-mask three-scenario experiment COMPLETE
+
+2026-11-26 EVID-0246/DEC-0227. Existing modules directly extended; run
+scripts/make_uav_cloud_aware_gif.py --binary-experiment. Results in
+results/cloud_avoidance_experiment/:10GIFs,CSV/NPZ,PNGs,configs,README,code/CSV ZIP,
+source backup and validation. Original periodic2km Algorithm1, same noise/blur/
+energy/system settings; shared Gaussian, fixed20/50/80percent frame0 quantiles.
+M controls availability, independent of continuous CLWC/A/T; no0.1dB threshold.
+Post-move endpoint status gates completed slots; no future maps/finite-key objective.
+CURRENTLY_VERIFIED_PASS:74tests,exact1001frame replay,2596actions,213856candidates,
+0clear-first violations,735old results unchanged,10GIF full decode/timing,
+30sample comparisons,69exact categorical/white checks and visual QA;24portable
+tests PASS. Full repo suite NOT_RUN. Coverage drifts:0..1000s means
+1.97834/52.60675/97.95612percent;20/50/80 are reference calibration only.
+Signal rate,full channel PDF/T_total,PE/key/clustering/finite-size remain pending.
+CLWC unit adapter uncalibrated. Existing frozen/security/lifecycle blockers and
+ObjectiveC USER_STOPPED remain; no production/official threshold promotion.
+
+## Current: cloud-aware candidate selection and GIFs COMPLETE
+
+2026-11-26 EVID-0245/DEC-0226. Current standalone entry point:
+scripts/make_uav_cloud_aware_gif.py; results/uav_cloud_aware_20261126/ contains
+comparison/focus GIFs,portable source/data ZIP,all CSV/NPZ,README and verification.
+Three moving policies prefer current-map clear feasible candidates, with all-blocked
+fallback and eligible-set normalization; Stationary unchanged. No future-map or
+finite-key selection. Same energy/cloud/system parameters; old results preserved.
+CURRENTLY_VERIFIED_PASS:34tests,883actions/887decisions/72734candidates,
+0clear-first violations,237blocked-best rejections,16fallback slots;157old files
+unchanged. Main GIF258frames/10FPS/1600x1100; slowed focus and decoded visual QA
+PASS;portable ZIP smoke PASS. Full repo suite NOT_RUN. Diagnostic0.1dB only,
+PDF/clustering/finite-key PENDING; no guaranteed avoidance/clear-time gain claim.
+Frozen mismatch/E2INCONCLUSIVE/strictPhaseBfalse/UNVALIDATED_SECURITY_MODEL/
+NOT_READY_FOR_PUBLICATION_SCALE_RUNS/ObjectiveC USER_STOPPED remain unchanged.
+
+## Current: LCE four-policy GIFs COMPLETE; finite-size evaluation pending
+
+2026-11-26 EVID-0244/DEC-0225. New results/uav_lce_gif_comparison_20261126/ contains
+four GIFs,runnable source/data ZIP,CSV/NPZ,README and verification receipts.
+E_min uses rotary-wing LCE under stated collinear hover/flight assumptions;
+old MP4/kernel/results preserved. Default paths coincide because selected moving
+speeds exceed the tangent; all candidate energies/feasibility recomputed.
+CURRENTLY_VERIFIED_PASS:24tests,864actions,four258frame10FPS GIFs,trajectory
+1200x1200,decoded-sample visual QA,42oldMP4 files unchanged,portable ZIP smoke PASS.
+Full repository suite NOT_RUN. PDF/T_total/cluster/finite-key columns blank PENDING;
+no cloud regeneration or production optimizer/QKD evaluation. Frozen mismatch/
+E2INCONCLUSIVE/strictPhaseBfalse/UNVALIDATED_SECURITY_MODEL/
+NOT_READY_FOR_PUBLICATION_SCALE_RUNS/ObjectiveC USER_STOPPED unchanged.
+
+## Current: four-policy explanatory animation COMPLETE; QKD evaluation pending
+
+2026-11-26 EVID-0243/DEC-0224. Independent package
+results/uav_algorithm_animation_20261126/; MP4 42s/1080p/30fps plus final image,
+storyboard, configurations and complete candidate/trajectory CSV/NPZ data.
+Stationary/Distance-Greedy/Energy-Greedy/Energy-Aware Distance Greedy use current
+state only, same82candidate rules, illustrative240kJ/35m/s, nonlinear rotary-wing
+constant-speed leg energy. Cloud gate is post-trajectory, shared saved field,
+wind-5m/s,2km illustrative screen, no future/finite-key input to selection.
+CURRENTLY_VERIFIED_PASS:10tests,864action checks,1260decoded video frames and
+sampled encoded visual QA. Full repo suite NOT_RUN. Existing cloud/scientific/
+QKD/frozen/caches/results unchanged; no channelPDF/SKR/finite-key computation,
+training/test/heldout/publication or baseline/threshold/security promotion.
+Frozen mismatch/E2INCONCLUSIVE/strictPhaseBfalse/UNVALIDATED_SECURITY_MODEL/
+NOT_READY_FOR_PUBLICATION_SCALE_RUNS/ObjectiveC USER_STOPPED unchanged.
+
 Current presentation 2026-11-16 EVID-0242: colored, reduced-label panorama at
 figures/figure_A_gaussian_and_binary_qkd.pdf/.png. Saved data remain in the sealed
 16km v2 package; current figure receipts/QA/reproduction in

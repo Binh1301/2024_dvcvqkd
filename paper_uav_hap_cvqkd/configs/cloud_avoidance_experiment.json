@@ -1,0 +1,19 @@
+{
+  "cloud_config": "configs/ibrahim_cloud_demo.json",
+  "continuous_config": "configs/ibrahim_continuous_attenuation.json",
+  "scenarios": [
+    {"name": "cloud_light", "label": "Cloud-Light", "target_coverage": 0.2},
+    {"name": "cloud_medium", "label": "Cloud-Medium", "target_coverage": 0.5},
+    {"name": "cloud_heavy", "label": "Cloud-Heavy", "target_coverage": 0.8}
+  ],
+  "lambda_energy": 1.0,
+  "signals_per_slot": null,
+  "cloud_animation_stride": 10,
+  "trajectory_animation_stride": 2,
+  "gif_fps": 10,
+  "trajectory_dpi": 75,
+  "continuous_mapping": "L0 times Algorithm1 reference-normalized blurred noise; uncalibrated CLWC-unit adapter, shared by all scenarios",
+  "thickness_model": "Existing fixed reference slab; Algorithm1 blurred/normalized relative thickness also saved",
+  "communication_sampling": "One completed slot gated by actual endpoint M(t_k,q_k), k>=1; no contribution at initial state or after termination",
+  "availability_assumption": "M=1 blocks valid communication regardless of positive physical T_cloud; not a universal physical extinction claim"
+}

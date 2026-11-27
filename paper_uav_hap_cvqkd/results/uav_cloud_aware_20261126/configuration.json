@@ -1,0 +1,38 @@
+{
+  "simulation": {
+    "side_m": 2000.0,
+    "dt_s": 1.0,
+    "energy_j": 240000.0,
+    "vmax_m_s": 35.0,
+    "initial_xy": [
+      300.0,
+      400.0
+    ],
+    "center_xy": [
+      1000.0,
+      1000.0
+    ],
+    "uav_altitude_m": 1000.0,
+    "hap_altitude_m": 20000.0,
+    "cloud_screen_altitude_m": 2000.0,
+    "wind_x_m_s": -5.0,
+    "lambda_energy": 1.0,
+    "directions": 16
+  },
+  "cloud_source": "C:\\Users\\HP\\Documents\\GitHub\\2024_dvcvqkd\\paper_uav_hap_cvqkd\\results\\cloud_panorama_16km_20261115_v2\\panorama.npz",
+  "cloud_source_sha256": "f553ffcd0cfe55730959ecfaf76bff1aeb6f69ca5be7f2c737ba56784e264f4e",
+  "selection_uses_cloud": true,
+  "lookahead": false,
+  "threshold_db": 0.1,
+  "selection_map_time": "t_k, never t_(k+1)",
+  "candidate_count": 82,
+  "candidate_domain": "Inherited finite 82-proposal set; not the continuum of all positions",
+  "cloud_cell_m": 40,
+  "physical_wind_x_m_s": -5.0,
+  "cloud_geometry": "Same 2km screen and HAP-ray projection as previous LCE simulation",
+  "normalization": "Min-max over eligible clear-first/fallback set; zero range0",
+  "tie_rule": "Same objective tolerance1e-10, heading persistence then candidate index",
+  "energy_model": "Unchanged rotary-wing LCE; nonnegative collinear hover-first/tangent-flight profile",
+  "finite_size_key_evaluation": "NOT_RUN",
+  "qkd_clear_label": "Diagnostic cloud gate only, not security validation"
+}

@@ -1,5 +1,79 @@
 # Next Actions
 
+## Current: deliver one-step prediction code, GIFs, CSV and validation
+
+2026-11-26 EVID-0248/DEC-0229. Deliver results/one_step_cloud_prediction_20261126/
+README.md,validation_report.md,code_and_csv.zip,trajectory/,data/. In particular
+one_step_anticipatory_closeup.gif uses an actual recorded anticipation event.
+Entry scripts/make_uav_cloud_aware_gif.py --one-step-prediction; fresh simulation
+requires NEW --output. --render-only redraws saved prediction data; old current-only
+outputs are rejected for this render mode. Verify with existing
+scripts/verify_five_greedy_audit.py --output results/one_step_cloud_prediction_20261126.
+Preserve one-slot horizon,subpixel cell translation,current/predicted/actual
+distinction,unchanged physics and all old results. No automatic extra seeds,
+Gaussian regeneration,MPC,publication/heldout/finite-key/official threshold work,
+model-power switch or ObjectiveC restart follows delivery.
+
+## Current: deliver five-policy diagnostic audit; resolve alternative power source separately
+
+2026-11-26 EVID-0247/DEC-0228. Deliver results/five_greedy_audit_20261126/
+README.md,technical_report_vi.md,code_and_csv.zip,data/,trajectory/,metrics/.
+Verification: scripts/verify_five_greedy_audit.py; entry point remains existing
+scripts/make_uav_cloud_aware_gif.py --five-greedy-audit. Fresh simulation needs
+a NEW --output; --render-only redraws saved five-policy arrays. Old modes remain.
+Do not infer the missing168.484218/125.990760W configuration from three numbers
+or silently switch physics. Obtain the complete source parameters if that
+alternative model is intended. Primary diagnostic keeps existing coefficients.
+No automatic meteorological calibration,large-seed/publication evaluation,
+QKD signal/full-channel/finite-key work,official baseline/threshold approval,
+source/AP jobs or ObjectiveC restart follows delivery. Preserve frozen blockers.
+
+## Current: deliver three-scenario binary-cloud experiment
+
+2026-11-26 EVID-0246/DEC-0227. Deliver results/cloud_avoidance_experiment/README.md,
+code_and_csv.zip,cloud_field/,trajectory/,metrics/,data/ and logs/validation_report.txt.
+Existing entry point scripts/make_uav_cloud_aware_gif.py --binary-experiment;
+--render-only redraws current saved data,--section cloud/trajectory/metrics selects
+a group. New simulation needs a NEW --output directory. Read-only verification:
+.venv/Scripts/python.exe -X utf8 -B results/cloud_avoidance_experiment/verify.py
+Preserve fixed thresholds,actual coverage reporting,source backups/old results,
+binary-availability assumptions and missing-rate/channel labels. No automatic
+calibration,source/AP,PDF/clustering/finite-key,publication evaluation,official
+baseline/threshold/security promotion or ObjectiveC restart follows delivery.
+
+## Current: deliver cloud-aware GIFs, complete source and CSV
+
+2026-11-26 EVID-0245/DEC-0226. Deliver results/uav_cloud_aware_20261126/
+UAV_Cloud_Aware_Comparison.gif,Cloud_Avoidance_Decision_Closeup.gif,
+UAV_Cloud_Aware_Source_Data_and_GIF.zip and README.md. Source entry point
+scripts/make_uav_cloud_aware_gif.py; --render-only redraws saved results;
+--gif comparison/avoidance selects one export. New simulation requires NEW --output.
+Read-only audit: .venv/Scripts/python.exe -X utf8 -B results/uav_cloud_aware_20261126/verify.py
+Preserve previous cloud-unaware/LCE/MP4 results and diagnostic/security limits.
+No automatic finite-key/PDF/clustering,official baseline/threshold/publication
+work or ObjectiveC restart follows from delivery.
+
+## Current: deliver four LCE GIFs and portable source/data
+
+2026-11-26 EVID-0244/DEC-0225. Deliver four *_Comparison.gif and
+UAV_LCE_GIF_Comparison_Source_and_Data.zip in results/uav_lce_gif_comparison_20261126/.
+README.md explains assumptions/CLI/pending finite-size work. Read-only audit:
+.venv/Scripts/python.exe -X utf8 -B results/uav_lce_gif_comparison_20261126/verify.py
+Redraw scripts/make_uav_lce_gifs.py --render-only; a fresh lambda/scenario requires
+a NEW --output directory. Preserve cloud,old MP4/evidence. No automatic pending
+QKD jobs,policy-ranking claim,baseline/threshold/security/publication promotion.
+
+## Current: deliver four-policy MP4 and reproducible illustrative data
+
+2026-11-26 EVID-0243/DEC-0224. Deliver
+results/uav_algorithm_animation_20261126/uav_algorithm_comparison.mp4,
+comparison_final.png,storyboard.png,README.md and CSV/NPZ records. Read-only audit:
+.venv/Scripts/python.exe -X utf8 -B results/uav_algorithm_animation_20261126/verify.py
+Redraw saved trajectories: scripts/make_uav_algorithm_animation.py --render-only.
+Preserve illustrative action-energy assumptions and pending finite-key labels.
+Do not infer an algorithm ranking or authorize PDF/source/QKD/trajectory pipeline
+adoption, publication evaluation, lifecycle promotion or ObjectiveC restart.
+
 Current presentation EVID-0242: deliver colored/reduced-label canonical PDF/PNG.
 Redraw only: .venv/Scripts/python.exe -X utf8 -B scripts/build_cloud_panorama_16km.py --render-only --receipt-directory results/cloud_panorama_color_20261116
 Current export verification is results/cloud_panorama_color_20261116/verification.json.

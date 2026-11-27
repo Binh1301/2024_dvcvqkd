@@ -1,5 +1,103 @@
 # Decision Log
 
+## DEC-0229 - Permit only one-step transport forecast from the current mask
+
+2026-11-26 EVID-0248. User explicitly authorizes one-step cloud prediction for
+the standalone five-policy experiment, superseding its previous current-only
+filter only in --one-step-prediction mode. Preserve old reproduction modes.
+Use rigid translation of current binary cells by -5m over1s, evaluated at the
+HAP-ray/cloud-layer intersection with inherited periodic boundaries. Preserve
+subpixel shift,area and shape; do not round -0.125pixel to zero or interpolate
+and rethreshold labels. No new Gaussian realization,coverage tuning,MPC or
+future-frame access for selection. Reject horizon/source mismatch at selector API.
+Keep energy,normalization,lambda,objectives,budget and Stationary behavior unchanged.
+Filter PredictedClear first/fallback all feasible. Log current/predicted separately
+and evaluate actual arrival from saved real frame after path generation.
+Retain worse actual Clear counts and forecast errors; do not promise improvement.
+Use genuine recorded anticipation for the closeup; all82current-clear edge case
+belongs to a clearly labeled controlled test, not a fabricated scientific frame.
+No production/frozen/security/lifecycle/official threshold promotion follows.
+
+## DEC-0228 - Preserve physical power coefficients; isolate the five-policy audit
+
+2026-11-26 EVID-0247. Honor the new explicit constant-speed action formula and
+fixed-reference EDG/AEG definitions in an additive diagnostic mode; retain the
+historical LCE action class/min-max/heading-tie reproductions. All four moving
+policies share clear-first/fallback and objective/D/index ties; Stationary only
+hovers. Cap mission at the saved cloud horizon. Separate selected current-mask
+status from post-trajectory actual arrival-mask status and call accumulated dt
+an endpoint-slot proxy. Missing signal/full-channel/finite-key evidence remains
+missing; never equate this proxy with key bits or validated QKD availability.
+
+Do not replace the implemented P(v) with a fitted curve matching the task's
+unbound small-power triplet. Preserve existing240kJ/P0=1370.252157W coefficients
+and report the parameter conflict and exact old-log accounting. Request/source
+the complete alternative physical configuration before any model switch.
+Do not force cloud coverage/variance or tune the environment per policy. Extra
+seeds are synthetic bounded diagnostics, never publication/heldout promotion.
+Use lambda1/lambda0=1 for primary diagnostics and report the requested sensitivity
+grids without selecting favorable scenario-specific values. Report identical
+paths and worse Clear results as observed; no presumption that AEG is best.
+Keep old976files and preserve all lifecycle/security/frozen blockers.
+
+## DEC-0227 - Binary Gaussian-mask experiment extends existing modules directly
+
+2026-11-26 EVID-0246. User explicitly replaces attenuation-threshold blockage
+with fixed pre-blur Gaussian masks for this experiment and requests three coverage
+levels. Reuse the existing periodic Algorithm1 module and unchanged noise/blur/
+energy settings; retain old data and a source backup. Only mask threshold differs
+across the three scenarios sharing one Gaussian realization. Keep CLWC/relative
+thickness and physical A/T separate; normalized-blur-to-CLWC scaling is illustrative,
+not calibrated weather. Preserve actual coverage drift rather than force targets.
+Current-map filtering has no lookahead. Actual post-move endpoint status gates
+slot data/clear time; distinguish it from candidate status. Missing signal rate
+does not justify invented counts. No PE/key/finite-size or security promotion.
+Historical attenuation-gate API remains for reproduction, outside the new mode.
+Use --binary-experiment and document the source/geometry/time-sampling differences
+from the previous frozen-flow demo. Require locked semantic GIF colors and exact
+white canvas; export corrections must not alter scientific arrays/trajectories.
+
+## DEC-0226 - Authorize current-cloud clear-first selection in the standalone demo
+
+2026-11-26 EVID-0245. User explicitly supersedes the prior cloud-independent
+selection rule for the new illustrative simulation. Preserve old reproductions.
+Use only b_k(q), never future maps; prefer clear physical feasible candidates,
+fall back to all feasible if none clear, and stop only when allowed actions are
+unaffordable. Stationary stays unchanged. Re-normalize on the selected eligible
+set with the same ties. Keep LCE/candidate rules/system parameters unchanged.
+Show actual saved decisions with candidate zooms and slowed playback; no staged
+or hand-drawn paths. Snapshot-clear destinations can become blocked before arrival;
+do not claim perfect avoidance or guaranteed communication gains. Keep0.1dB and
+QKD status diagnostic; finite-size evaluation remains pending. No production,
+official baseline/threshold/security/publication promotion follows.
+
+## DEC-0225 - Use LCE energy in a separate four-GIF illustrative package
+
+2026-11-26 EVID-0244. Attachment8bddd0f8 supersedes constant-speed energy for the
+new simulation only; preserve old MP4/data/kernel. E_min applies to nonnegative
+collinear speed time-sharing, with hover-first/tangent-flight profiles also used
+for cloud residence. No minimum over arbitrary2Dloitering or acceleration paths
+is claimed. Recompute candidate energies/feasibility; preserve defaults even if
+selected paths coincide, and disclose the result. Shared cloud affects post-flight
+diagnostics only. PPTX supplies visual style, not reinforcement-learning rules.
+Keep0.1dB illustrative and future PDF/clustering/finite-key stages pending.
+Scoped software PASS does not change physical/security/publication readiness,
+baseline/threshold approval or existing lifecycle/frozen gates.
+
+## DEC-0224 - Scope the four-policy movie as an independent illustrative simulation
+
+2026-11-26 EVID-0243. User authorizes a scientific explanatory animation, not
+production trajectory/baseline selection or QKD evaluation. Use documented
+illustrative240kJ/35m/s defaults and the rotary-wing nonlinear power reference.
+Interpret E_min only within straight constant-speed slot actions; explicitly
+omit acceleration/turn/landing costs rather than implying a general minimum.
+Use saved shared cloud data as an illustrative binary gate; preserve all old
+results. Selection consumes only current position/energy/heading and known center;
+communication is evaluated afterward. Stop each mission when its allowed action
+set is unaffordable. Do not invent finite-size key values or favorable rankings.
+Mark PDF/clustering/finite-size stages pending. Numerical software checks do not
+upgrade physical/security/publication readiness or resolve existing blockers.
+
 ## DEC-0223 - Authorize a separate illustrative panorama, preserve old process
 
 2026-11-15 EVID-0241. User explicitly selects generating an additional16x2km
