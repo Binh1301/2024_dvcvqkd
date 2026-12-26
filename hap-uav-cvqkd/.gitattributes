@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.ubj binary
+*.npz binary
+*.png binary
+*.pdf binary
+*.gif binary
+# Hash-bound native payloads retain their actual original bytes across clones.
+src/hap_uav_cvqkd/_resources/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
