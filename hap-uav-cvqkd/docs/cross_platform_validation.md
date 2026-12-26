@@ -7,7 +7,7 @@ receiver, PE evaluator, seed, checkpoint or controller parameter is changed.
 
 The first Linux CI run compared a Windows-produced floating-point PE fixture
 with Linux results using bit equality. It failed only that test, with exposure
-maximum absolute difference2.44249065e-15 and relative difference2.74272595e-14.
+maximum absolute difference 2.44249065e-15 and relative difference 2.74272595e-14.
 The original run is preserved at
 [CI run51931031462](https://github.com/Binh1301/2024_dvcvqkd/actions/runs/51931031462).
 This is a separate portability comparison, not a failed same-environment
@@ -37,4 +37,6 @@ tolerance. The original 78 contract tests are unchanged.
 Run `python experiments/check_portability.py` for the measured errors and
 budgets. This is software portability evidence, not convergence certification,
 an operational PE-confidence guarantee or composable security. Hosted CI uses
-the reference Python3.12.10 and independent Linux/Windows jobs.
+the reference Python 3.12.10 and independent Ubuntu 24.04/Windows jobs.
+Ubuntu 26.04 currently has no setup-python distribution for Python 3.12.10;
+the pinned Linux runner avoids that environment-only setup failure.
