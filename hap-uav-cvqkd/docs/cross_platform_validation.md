@@ -40,3 +40,21 @@ an operational PE-confidence guarantee or composable security. Hosted CI uses
 the reference Python 3.12.10 and independent Ubuntu 24.04/Windows jobs.
 Ubuntu 26.04 currently has no setup-python distribution for Python 3.12.10;
 the pinned Linux runner avoids that environment-only setup failure.
+
+## Measured hosted result and remaining blocker
+
+[Hosted run 51932246376](https://github.com/Binh1301/2024_dvcvqkd/actions/runs/51932246376)
+ran the code at commit `909278a92fa3ea7fc84d6f5b003a69a1c6a206d9`.
+All 92 tests pass on both systems. Windows passes all workflow steps, including
+exact native retraining and wheel construction. Linux exposure error is
+1.5543122344752192e-15; terminal key error is 2.905726432800293e-7 bits,
+within the predeclared 0.6400000000000001-bit diagnostic budget. Bin counts match.
+
+Linux passes checkpoint loading, simulation and dataset export, but exact
+retraining fails: all 96 calibration predictions differ, with maximum absolute
+score error 0.18931927. This is materially different from PE rounding and its
+root cause is unresolved. The strict training assertion and failing CI step
+are retained. No alternative checkpoint is adopted. Full cross-platform
+workflow acceptance remains **FAILED** pending investigation; Windows-only
+reproduction must not be described as platform-independent retraining.
+See [the machine receipt](verification/hosted_CI.json).
