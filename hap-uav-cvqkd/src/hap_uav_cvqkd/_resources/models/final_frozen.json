@@ -1,0 +1,58 @@
+{
+  "status": "FROZEN_DEVELOPMENT_CONFIGURATION",
+  "selected_pure": {
+    "id": "B_pair_H1_P1_rank",
+    "model": "B_pair_H1",
+    "kind": "rank",
+    "policy": 1,
+    "horizon": 1,
+    "schema": "compact",
+    "threshold": 0.0
+  },
+  "selected_hybrid": {
+    "id": "B_pair_H1_P1_hybrid_q75",
+    "model": "B_pair_H1",
+    "kind": "hybrid",
+    "policy": 1,
+    "horizon": 1,
+    "schema": "compact",
+    "threshold": 0.15176333487033844
+  },
+  "calibration_seed": 20261113,
+  "calibration_candidates": [
+    "B_pair_H1_P1_rank",
+    "B_pair_H3_P1_rank",
+    "B_pair_H5_P1_rank",
+    "B_pair_H10_P1_rank",
+    "A_pair_H5_P1_rank",
+    "original_features_rank_P1_rank",
+    "B_lr010_H5_P1_rank"
+  ],
+  "thresholds": {
+    "1": {
+      "positive_margin_q75": 0.15176333487033844,
+      "positive_queries": 5
+    },
+    "2": {
+      "positive_margin_q75": 0.18830503523349762,
+      "positive_queries": 6
+    }
+  },
+  "selection_metric": "mean full-terminal PE over four equally weighted coverages, calibration only",
+  "selected_pure_calibration_PE": 6381275247.210239,
+  "selected_hybrid_calibration_PE": 8016615565.345339,
+  "model_sha256": "21e57d37a3a7fda34ae97872e28d5e619ab6f99ee7464c093e2f0342451f0467",
+  "assessment_seeds": [
+    1836395771,
+    3874785211
+  ],
+  "excluded_original_internal_test_seeds": [
+    20261111,
+    296361461,
+    1998008273
+  ],
+  "protocol_sha256": "5bcae0727c68e1d9f56ac57cc92029fcee45d6647bad9d99a42cdbcce337e6a4",
+  "no_tuning_after_freeze": true,
+  "Stage4": "NOT_RUN",
+  "COMPOSABLE_SECURITY_READY": false
+}

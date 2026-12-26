@@ -1,0 +1,1 @@
+"""HAP-UAV channel interfaces."""

@@ -1,0 +1,20 @@
+{
+  "status": "CURRENTLY_VERIFIED_PASS",
+  "checks": [
+    {
+      "command": "python -m ruff check .",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "command": "python -m ruff format --check .",
+      "exit_code": 0,
+      "output": "65 files already formatted"
+    },
+    {
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "output": "No broken requirements found."
+    }
+  ]
+}

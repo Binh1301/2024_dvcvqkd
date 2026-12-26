@@ -1,0 +1,326 @@
+{
+  "files": [
+    {
+      "source": "src/uav_algorithm_animation.py",
+      "source_sha256": "a0369a2940acd6eb3a0ff38cb641fce613beb074bc776a268bd9f0c360bb85fc",
+      "destination": "src/hap_uav_cvqkd/cloud/geometry.py",
+      "destination_sha256": "7acf09528b21f69c4d296f585d58d3851f77251d2a25c75e80add5b8cdde6636",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "NAMES",
+        "DemoConfig",
+        "power",
+        "minimum_power_speed",
+        "normalized",
+        "candidates",
+        "choose",
+        "simulate",
+        "cloud_intersection",
+        "clear_time",
+        "evaluate_communication",
+        "configuration_dict"
+      ]
+    },
+    {
+      "source": "src/uav_cloud_aware.py",
+      "source_sha256": "2a33ea63f6825714a1457e72f90db817bf2f19426340e0bdac5810c547ed00a1",
+      "destination": "src/hap_uav_cvqkd/cloud/information.py",
+      "destination_sha256": "74c73e22fa907a15878bb40cdf89afe564cb9fcb85c060da067fcbe72f0eb708",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "NAMES",
+        "FIVE_NAMES",
+        "CLOUD_MODES",
+        "resolve_cloud_mode",
+        "FiveGreedyProtocol",
+        "adaptive_lambda",
+        "fixed_references",
+        "fixed_choice",
+        "CloudSnapshot",
+        "SavedCloud",
+        "BinaryCloudSnapshot",
+        "AdvectedBinarySnapshot",
+        "BinaryCloudSequence",
+        "select_cloud_aware",
+        "simulate_five_greedy",
+        "finish_five_greedy"
+      ]
+    },
+    {
+      "source": "src/adaptive_cloud_escape.py",
+      "source_sha256": "7057d495dd6a3cf4ec6165079f97f815808952dd5b8e9d0327a4a348b1946939",
+      "destination": "src/hap_uav_cvqkd/planning/regions.py",
+      "destination_sha256": "314e3f5a28002d846ead53d49d53042c0d778c12b8a5c8e81d8f9014c1e69c48",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "PredictedClearRegion",
+        "escape_choice",
+        "blocked_episodes"
+      ]
+    },
+    {
+      "source": "src/ieee2019_trajectory.py",
+      "source_sha256": "dc569cb8379008f363ca8cceaf3539426b1cf62d4edcaf11b5a9b9c645558986",
+      "destination": "src/hap_uav_cvqkd/energy/rotary_wing.py",
+      "destination_sha256": "f648a4118198e6b6d6792d7dec61fd68d2a37c660d1e7126d15ea80beaf74c02",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "EnergyModel",
+        "IEEE2019",
+        "LEGACY2018",
+        "energy_validation"
+      ]
+    },
+    {
+      "source": "src/ieee2019_trajectory.py",
+      "source_sha256": "dc569cb8379008f363ca8cceaf3539426b1cf62d4edcaf11b5a9b9c645558986",
+      "destination": "src/hap_uav_cvqkd/planning/baselines.py",
+      "destination_sha256": "5d180cf900a0312996700a6a71cd1a6979fc1a61f2e4421906bb80d63706bcca",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "NAMES",
+        "adaptive_weight",
+        "candidate_offsets",
+        "extra_candidate_offsets",
+        "candidates",
+        "select_candidate",
+        "run_mission"
+      ]
+    },
+    {
+      "source": "src/eaceg.py",
+      "source_sha256": "c609a221a789919f03005cd4922f3cd06790c9309c0742dba4afa1b73602e182",
+      "destination": "src/hap_uav_cvqkd/planning/eaceg_reference.py",
+      "destination_sha256": "a311dd56a7f7eae504e9089c9d0bf697416ccc74d34165b2b48f37f65975e877",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "Weights",
+        "WEIGHTS",
+        "select_eaceg",
+        "run_eaceg"
+      ]
+    },
+    {
+      "source": "src/eaceg_proposed.py",
+      "source_sha256": "c31b1f8474e206058cda5b9e8c96d539e55b232c28f0277ec8df73b7f7e3c892",
+      "destination": "src/hap_uav_cvqkd/planning/eaceg.py",
+      "destination_sha256": "674fe03bcc14d3d08454cfbd313a80a45e46635030b035995ae4c08c6b920e09",
+      "transformation": "Package-import path migration only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "src/ibrahim_cloud.py",
+      "source_sha256": "318e4f7927666a7b058512bd76d399943de80be8a7f3e57605fa07ac33235cee",
+      "destination": "src/hap_uav_cvqkd/cloud/generator.py",
+      "destination_sha256": "66e519a258d6db8c69a10c057931ba97d4a0f522cc6072aa1e943dc504a63959",
+      "transformation": "Package-import path migration only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "xgboost_planner/feature_extraction.py",
+      "source_sha256": "5289a5f5ed790b0e1340469ec141824555ed5fc7965d53e8b17a73d04b127622",
+      "destination": "src/hap_uav_cvqkd/learning/base_features.py",
+      "destination_sha256": "636599423f20e56bf9e816b415e2adced6a31872ac1534ecc8114cda87fd6bf9",
+      "transformation": "Package-import path migration only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "ltr_eaceg_planner/features.py",
+      "source_sha256": "8b5554d9adc468326cc4a7d58eac41302d0f1ef7dfcaa38a0b94f00a0411131c",
+      "destination": "src/hap_uav_cvqkd/learning/features.py",
+      "destination_sha256": "66f7915c5d9403b5842e096d19acf6bb19ca2aa173286927ff7183e3c1da3d56",
+      "transformation": "Package-import path migration only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "ltr_eaceg_planner/labels.py",
+      "source_sha256": "da593421710ea4f22b5e5134e446ad7d6ad326fe50c8f2fa03da9fb0c9f5dc63",
+      "destination": "src/hap_uav_cvqkd/learning/labels.py",
+      "destination_sha256": "cbd93cc41a079ff148a5f2428d78ba7e1a9e1eae4606b9f6e631f314cf43b74d",
+      "transformation": "Package-import path migration only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "ltr_eaceg_planner/planner.py",
+      "source_sha256": "a942b6993c7a4acd65a36d871f2093e758e392e953bd650f6a7aa76f78e6dc3c",
+      "destination": "src/hap_uav_cvqkd/planning/ltr_eaceg.py",
+      "destination_sha256": "226942ddee9c5f9e132e7d127f0eaabb979632fbe9cae37c81c295f5aa8abce8",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "preference",
+        "highest",
+        "margin_choice",
+        "select"
+      ]
+    },
+    {
+      "source": "scripts/analyze_eaceg_experiment.py",
+      "source_sha256": "80be225673806144d14ded950bd6f4799fb9869a830f54a77e7e9a74ce56124c",
+      "destination": "src/hap_uav_cvqkd/simulation/diagnostics.py",
+      "destination_sha256": "b849145d3a2375895e2980b0babebe1368db3a95beb108ad768e438d28be2939",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "episodes"
+      ]
+    },
+    {
+      "source": "scripts/render_eaceg_gifs.py",
+      "source_sha256": "fb6a29f06a230a6ae6d1baa677af8089e6558f57cc991a64e3244731c0cf0d63",
+      "destination": "src/hap_uav_cvqkd/simulation/diagnostics.py",
+      "destination_sha256": "b849145d3a2375895e2980b0babebe1368db3a95beb108ad768e438d28be2939",
+      "transformation": "Extract native state function only; whitespace normalized without Python AST changes",
+      "symbols": [
+        "state"
+      ]
+    },
+    {
+      "source": "results/ltr_eaceg_development/models/B_pair_H1/model.ubj",
+      "source_sha256": "21e57d37a3a7fda34ae97872e28d5e619ab6f99ee7464c093e2f0342451f0467",
+      "destination": "src/hap_uav_cvqkd/_resources/models/B_pair_H1/model.ubj",
+      "destination_sha256": "21e57d37a3a7fda34ae97872e28d5e619ab6f99ee7464c093e2f0342451f0467",
+      "transformation": "byte-for-byte copy; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "results/ltr_eaceg_development/models/B_pair_H1/receipt.json",
+      "source_sha256": "3b6ec461e5b3cdc8e5c94c8d84c432bef2b609f9499de85408e5a5d7ec96554a",
+      "destination": "src/hap_uav_cvqkd/_resources/models/B_pair_H1/receipt.json",
+      "destination_sha256": "3b6ec461e5b3cdc8e5c94c8d84c432bef2b609f9499de85408e5a5d7ec96554a",
+      "transformation": "byte-for-byte copy; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "results/pdte_finite_size_study/phase3_asymptotic_skr/data/exact_fixed_MB_arrays.npz",
+      "source_sha256": "101d25ad3e520b9060542ce941b534aad1d7392bd218ea6da85041b051ebfa70",
+      "destination": "src/hap_uav_cvqkd/_resources/source_arrays.npz",
+      "destination_sha256": "101d25ad3e520b9060542ce941b534aad1d7392bd218ea6da85041b051ebfa70",
+      "transformation": "byte-for-byte copy; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "results/exact_mb_test2/exact_source_cache/9ebda470cd3cb1050a9f15a5b943141c82dafe113226c5f1e62b5eaccf308463.json",
+      "source_sha256": "f50b7253bc19791fa5e652832fdcb903fc198094e3cc871733a5855977a95018",
+      "destination": "src/hap_uav_cvqkd/_resources/source_evidence.json",
+      "destination_sha256": "f50b7253bc19791fa5e652832fdcb903fc198094e3cc871733a5855977a95018",
+      "transformation": "byte-for-byte copy; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "results/pdte_finite_size_study/phase2_pdte/pdte.py",
+      "source_sha256": "a66f792a3b8be7e7850f4fd8367932235348ee1e6f5183a79b7cabb8b694074d",
+      "destination": "src/hap_uav_cvqkd/channel/pdte.py",
+      "destination_sha256": "7bfeeed7399c25d77a078da0050846875436fa8dfc4d857dc7543cb20864ca1a",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "derive",
+        "partial",
+        "density",
+        "survival",
+        "moments"
+      ]
+    },
+    {
+      "source": "results/pdte_finite_size_study/phase3_asymptotic_skr/code/channel_planning.py",
+      "source_sha256": "aa9780a179af9ed9fff331783262d627207dc11e42ffea468c98d1a77c5e929d",
+      "destination": "src/hap_uav_cvqkd/channel/binning.py",
+      "destination_sha256": "778ac82f35c66bc6e1ab9f0424a15a742f44450f7aa2c8cb2e391af93c65f19d",
+      "transformation": "Dedent original nested bins definition; whitespace normalized without Python AST changes",
+      "symbols": [
+        "bins"
+      ]
+    },
+    {
+      "source": "results/manuscript43_homodyne_audit_20261023/audit_model.py",
+      "source_sha256": "2a4e463bd89a884193512eead27503a83a43d0153134d6d1dfd23b60f79c206e",
+      "destination": "src/hap_uav_cvqkd/qkd/marginal.py",
+      "destination_sha256": "c1ec1e16aa4577fe6156aec1f075daffffe5a8ce1ab1db26f729d6cef41709ea",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "marginal"
+      ]
+    },
+    {
+      "source": "results/pdte_finite_size_study/dequal_finite_size_analysis/code/receivers.py",
+      "source_sha256": "21ddce7398ef1a0c79136e74639ddd1d2641512f3db399ab516d6fbc3b0849ad",
+      "destination": "src/hap_uav_cvqkd/qkd/receivers.py",
+      "destination_sha256": "955e9b6c87649130fadd3c8fdfaa61caf39be6268da082715bcd27c1d81dea78",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "BRANCHES",
+        "EPS_CASES",
+        "entropy",
+        "bounds",
+        "Receiver",
+        "totals"
+      ]
+    },
+    {
+      "source": "results/monte_carlo_20seeds_20261211_mean_coverage/code/experiment_runner.py",
+      "source_sha256": "a0460ef490282a5642b101c67d1ab8cfd8a27c1190dec78f771f2498c16a307d",
+      "destination": "src/hap_uav_cvqkd/qkd/mission.py",
+      "destination_sha256": "862946899d092953493384f015039745f8eb85a17c67c7b77d9f99e220e9ee12",
+      "transformation": "Named native definitions preserved; explicit package imports/resources; whitespace normalized without Python AST changes",
+      "symbols": [
+        "exposure",
+        "key_estimates"
+      ]
+    },
+    {
+      "source": "tests/test_eaceg_restoration.py",
+      "source_sha256": "b1fdd65a36593057ff3abc382fb58f5ad9a85e050606745f2549da162e8bdc3b",
+      "destination": "tests/test_eaceg_restoration.py",
+      "destination_sha256": "2f424b4a1b752f676a035b18fee4e6449ffe819ecc3496af377367d9ec61452f",
+      "transformation": "Test import locations only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "tests/test_eaceg.py",
+      "source_sha256": "fd3e99619842e8fbd91af54b43d73c6a52445c3ef5c868e09d1f0cbc1c92220a",
+      "destination": "tests/test_eaceg.py",
+      "destination_sha256": "38ee870b5f4af5e07f6007e60d0ef1b8e3122312767dfdd5f3be692423e70901",
+      "transformation": "Test import locations only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "tests/test_ieee2019_trajectory.py",
+      "source_sha256": "da1836181aa9e0bd5f326c6efc3abe9a34ff37c57cc7178a4007128c8678aa0c",
+      "destination": "tests/test_ieee2019_trajectory.py",
+      "destination_sha256": "e99109fd948d569d698c36ac955b2da9fde25a3b395d066c968f4c32be53a784",
+      "transformation": "Test import locations only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "tests/test_ibrahim_cloud.py",
+      "source_sha256": "169172a4c81edb26adbed04ce797018e07904a619051024fb121443814b912f8",
+      "destination": "tests/test_ibrahim_cloud.py",
+      "destination_sha256": "3f83660ab8ea7e615ab44c6536c4687a0bf4002a7211441a06e0621fd3697398",
+      "transformation": "Test import locations only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "tests/test_cloud_information_modes.py",
+      "source_sha256": "77f18b40053652b45d55bb702935c95c94b756cd3761c534697655c4144b1b66",
+      "destination": "tests/test_cloud_information_modes.py",
+      "destination_sha256": "d7dd187bf4512eebe016c7a5b81fa2b98a497cf6e1edd4f22e1990a709044bf5",
+      "transformation": "Test import locations only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "ltr_eaceg_planner/tests/test_contract.py",
+      "source_sha256": "6e09f111c206820ea3702e4da54967b647dbc0fac8c865485e17142a7f2e43c9",
+      "destination": "tests/test_ltr_contract.py",
+      "destination_sha256": "e2c5d2f651ebe37c48124b3ff2220e4f7a2a635e622dfed04184c923adb9cb99",
+      "transformation": "Test import locations only; whitespace normalized without Python AST changes",
+      "symbols": null
+    },
+    {
+      "source": "xgboost_planner/rollout_evaluation.py",
+      "source_sha256": "9a2db5623292d2a99de20da770fee7812a220142c84b8af517458e9c6163fc3a",
+      "destination": "src/hap_uav_cvqkd/learning/rollout.py",
+      "destination_sha256": "f1ebba223cd287d27de32ded7e516a81f08f7723fd9c482e4f84952432de144b",
+      "transformation": "Import paths only, verified native AST definitions; whitespace normalized without Python AST changes"
+    }
+  ],
+  "scope": "Explicit allowlist only; original source untouched",
+  "native_definition_verification": "verification/native_AST.json"
+}

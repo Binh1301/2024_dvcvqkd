@@ -1,0 +1,76 @@
+{
+  "status": "CURRENTLY_VERIFIED_PASS",
+  "checks": [
+    {
+      "workflow": "model",
+      "script": "experiments/load_frozen_model.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 21.889799100114033
+    },
+    {
+      "workflow": "demo",
+      "script": "experiments/run_demo.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 7.541171600110829
+    },
+    {
+      "workflow": "archived_dataset",
+      "script": "experiments/generate_dataset.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 5.732347100041807
+    },
+    {
+      "workflow": "train_original_recipe",
+      "script": "experiments/train_ranker.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 6.227771000005305
+    },
+    {
+      "workflow": "generate_demo_teacher",
+      "script": "experiments/generate_dataset.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 8.452935199951753
+    },
+    {
+      "workflow": "six_algorithm_prefix_PE",
+      "script": "experiments/evaluate_planners.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 6.462997799972072
+    },
+    {
+      "workflow": "finite_size_key",
+      "script": "experiments/evaluate_key.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 5.670219799969345
+    },
+    {
+      "workflow": "reproduce_and_regenerate",
+      "script": "experiments/reproduce_results.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 47.90174919995479
+    },
+    {
+      "workflow": "trajectory_animation",
+      "script": "visualization/animate_trajectories.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 11.316567300120369
+    },
+    {
+      "workflow": "serial_benchmark",
+      "script": "experiments/benchmark_runtime.py",
+      "status": "CURRENTLY_VERIFIED_PASS",
+      "exit_code": 0,
+      "duration_seconds": 5.710756699787453
+    }
+  ],
+  "scope": "Documented workflows in independent newly created venv, original repository not on import path"
+}

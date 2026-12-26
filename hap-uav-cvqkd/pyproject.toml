@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hap-uav-cvqkd"
+version = "0.1.0rc1"
+description = "Frozen LTR-EACEG V1 HAP-UAV trajectory planning and PE-limited CV-QKD estimates"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "numpy==2.5.2",
+  "scipy==1.18.1",
+  "xgboost==3.4.1",
+  "scikit-learn==1.10.0",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib==3.10.7", "Pillow==12.3.0"]
+dev = ["ruff>=0.8,<1", "build>=1,<2"]
+
+[project.scripts]
+hap-uav-cvqkd = "hap_uav_cvqkd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hap_uav_cvqkd = ["_resources/*.json", "_resources/*.npz", "_resources/**/*.json", "_resources/**/*.npz", "_resources/**/*.csv", "_resources/**/*.ubj"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+extend-exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["F821", "F822", "F823"]
+# Native scientific statements are format-normalized only after AST verification.
