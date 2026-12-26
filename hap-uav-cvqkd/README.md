@@ -109,6 +109,10 @@ and numeric resources ship inside the package. `experiments/` exposes workflows,
 contracts plus additional regressions. Large historical experiments and private
 manuscripts are excluded.
 
+Hosted CI passes all 92 tests on Windows and Linux. Exact native XGBoost
+retraining is verified on Windows; Linux retraining currently fails its strict
+checkpoint-equivalence check. See [platform evidence and the open blocker](docs/cross_platform_validation.md).
+
 ## Limitations, citation and license
 
 The source `C,w` evidence classification, PE confidence/protocol limitations,

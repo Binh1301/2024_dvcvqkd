@@ -1,7 +1,9 @@
 # Final author-review and publication checklist
 
-This is a local release candidate. No GitHub push/publication or license
-application is authorized by successful software verification.
+This is an author-review candidate integrated through author-requested PR #5
+in the existing research repository. No standalone release or license has been
+approved. Complete hosted acceptance is FAILED; see the
+[hosted receipt](verification/hosted_CI.json).
 
 ## Technical author-review gate
 
@@ -16,16 +18,20 @@ application is authorized by successful software verification.
 - [x] Live numerical candidate/prediction/action/score/PE regression passes.
 - [x] Six complete representative missions reproduce native paths, energy,
   blockage, Clear time, duration and terminal PE estimates exactly.
-- [x] Original ranking recipe reproduces the V1 checkpoint byte for byte.
+- [x] Original ranking recipe reproduces the V1 checkpoint byte for byte
+  in the matched Windows environment.
 - [x] Original weather recurrence reproduces all3001 frames/four conditions.
-- [x] Clean-environment installation and all documented workflow categories
-  work; model, source, datasets and representative masks are included.
+- [x] Clean Windows installation and all documented workflow categories
+  work in that reference environment; model, source, datasets and representative masks are included.
 - [x] Ten IEEE single-column vector-PDF/PNG600 figure pairs and four actual-data
   trajectory GIFs exported; green proposed algorithm, native mission ends.
 - [x] Original repository/source/data/models are preserved.
 - [x] Ruff lint/format checks and GitHub Actions workflow configured.
-- [ ] Hosted Linux/Windows GitHub Actions run on the final approved commit.
-  Local Windows verification does not claim hosted/Linux execution.
+- [x] Hosted Linux/Windows runs executed; all 92 unit tests pass on both.
+- [ ] All hosted workflow steps pass on both systems. Linux exact native
+  retraining fails on 96/96 calibration scores; root cause remains unresolved.
+  The failing step and strict assertion remain enabled.
+- [ ] Hosted checks pass on the final author-approved commit.
 
 Inspect [release_status.json](release_status.json) and the machine receipts for
 the final wheel-isolation, privacy, source-preservation and file-manifest checks.

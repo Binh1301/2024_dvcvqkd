@@ -1,11 +1,11 @@
 {
   "status": "CURRENTLY_VERIFIED_PASS",
-  "scope": "Exact local author-review candidate; excludes this manifest itself and local environments/build/run/Git internals",
+  "scope": "Committed payload integrity only; does not assert complete hosted CI or scientific approval",
   "files": {
     ".gitattributes": "fdbb16d6d4097e255665a0f042564e032efcca23d005c5dba90ce7ff1c0bb8d9",
     ".github/workflows/ci.yml": "bc29dbd6a0472e93de3adf2eecc0cce408ae5cdbf3d742c828a901e47a05e326",
     ".gitignore": "3d7aa87d37a1e7ecf7309cd7f4516bbe98b3504b3d521e6c84ca097062e52865",
-    "README.md": "a81ce6c965b411e4807b13898dbe58a70886f33e1c383cec7d6c7ae5a827b8a3",
+    "README.md": "6bd02e12e2bdc44de145bc5cec544a8a5663d7d41d11ae1a1b457618aac9c66d",
     "assets/blockage.pdf": "b90b886a98846a487a7861b04f96401858b4e9aa8018f7339aa40cedc2420b08",
     "assets/blockage.png": "5d8e89ec1ccdba402f246ad1f0f6bdc04e303c7305182f3f3b16b84fbbbb4996",
     "assets/duration.pdf": "46241d4f798762822f916338fe93f945df5732202fcf5b37195a8c642b11b0f6",
@@ -41,16 +41,16 @@
     "configs/representative.json": "573e11a9f067ae40f8a0223694352b3639b8fd0c971f17defa8ea8ab8143e979",
     "configs/training.json": "0953cf2e31ab05c34c9ee061bf92b09370e087c0679d0bc5aebebb55c7e10257",
     "data/README.md": "63399ee986a9db13a400d2f1d7bee0266b815961b991708df280460f57341466",
-    "docs/cross_platform_validation.md": "d78beeb812e2afef860f00a1ddef0424a464efb1b8b1ffbbb5b4ef9f18c91270",
+    "docs/cross_platform_validation.md": "45125172762a84e009ba6748343c86b02267d3e9fc6518a8d21a550cbf9d9f07",
     "docs/data_provenance.json": "b18ef63872ae07ca73595b96b225ed66f56830cf06828ac54cd03b7001a894f5",
     "docs/frozen_scope.md": "17de80f4c69d4454aac960902a45f849bd49415c14c6adf8621c05b07394b417",
     "docs/migration_manifest.json": "aa2e66d9cd637398b0ef441ecefe20fb8969fd5b263b68c5d72fc63a0d94d205",
     "docs/migration_report.md": "344216dcc53d4998d1c9a7746469ee7062ca4a3650e38eb5a2cf55ed133aaff1",
     "docs/numerical_regression_report.md": "8ceb5e418ba6d3f7680ab6e5c072a052c1eba12fc81d4cf8575aea936f440dd8",
     "docs/provenance.json": "19c55618e2f037e349236ae2f7573345384e7ebe575568b78af103b8f6d7be10",
-    "docs/publication_checklist.md": "f23db31047e3b9a6a96e975ef0d132b38961bc4e3f027a03eaf0579cddcc059c",
-    "docs/release_status.json": "d020d2031635a4b8038a3bf97649b53964617c450222665a5047fbe298598010",
-    "docs/reproducibility.md": "a83accbfe84747d70e8bd0614d4b3a424c33e048360c0f7388d2647089b8a959",
+    "docs/publication_checklist.md": "abc7201e32b7e05093320d6dd56683833f65acf5c149493eee2f644ac7c55cf8",
+    "docs/release_status.json": "4c42bdb3ad2a0df41b6e4d3dda482969d6cdbc8fff82dae2bb92dd52fe960056",
+    "docs/reproducibility.md": "db4a5780808ed56be9c3fa7984be2487d32941207a1d642ac558dd0013c5d9bc",
     "docs/security_privacy_report.md": "97c2b7fff222c7968bbf7e491fa52484ced6e96bbb46bbd51250e32be807de7a",
     "docs/verification/clean_environment_tests.json": "388383e42b5474549e92dfcf0dc1ed89f0e65cf08854d7ea9bbe68a9b782a554",
     "docs/verification/clean_installation.json": "f2bec35af70c40d28f2090df3ab66d5f76a210b9a706144f033df9248ea52e79",
@@ -61,6 +61,7 @@
     "docs/verification/full_mission_regression.json": "7aae041af310f6ee4c8258c1c80fb4d6338bab4264465e492716049d3c357e5e",
     "docs/verification/git_byte_policy.json": "057a872028ef37c14cfa1b821c69caad8ba0a7e8566caf241c442cf5ae2d204d",
     "docs/verification/git_diff_check.json": "d2b26fb5ffa0b248ce2c0afce4123a8c9c242b8ba9c7a60df377ee26937b5683",
+    "docs/verification/hosted_CI.json": "ac5fa3d4d516f6d5b2d4a3ebd1c37b427b18ca23400c13a4ad9f83b2004ccf0a",
     "docs/verification/light_regression.json": "03cd497fc1936078252e91f4f487c4fa2be0bf85a5ce9976ae3ae95b5dfed856",
     "docs/verification/lint_format_dependencies.json": "9b40ed03d04696479ad9eb7ad08b6c4378499c455c9f79d3bc8482b91c8d0084",
     "docs/verification/native_AST.json": "6e9736032109441c98ca9eb60602a257144e121f229d6676df1e927613bb7ac0",
@@ -196,5 +197,5 @@
     "tests/test_scientific_regression.py": "20e07698029d4254b4489244bcf00080cc540ed5d6fff32f5f23aeb45bdcaf86",
     "visualization/animate_trajectories.py": "1eedaf5295cbf7afcac34c5195ba05f2a96eaa668d37fe73b7e9485ee86b49e2"
   },
-  "count": 193
+  "count": 194
 }

@@ -48,6 +48,11 @@ mask approximation; this refactor does not add halo-aware prediction.
 
 ## Offline learning
 
+Exact checkpoint retraining is currently verified in the Windows reference
+environment. Linux passes the 92-test suite and frozen-checkpoint inference,
+but native retraining fails its exact calibration-score check. The assertion
+is retained; see [hosted evidence](cross_platform_validation.md).
+
 The archived dataset export preserves row order, float32 features, native NaN
 semantics, full query identities and original teacher labels. The train command
 uses training-only relevance tolerance, sorted qids and the native B_pair_H1
