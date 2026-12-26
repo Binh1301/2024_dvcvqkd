@@ -80,3 +80,11 @@ PE confidence coverage, establish new-data model superiority, or prove onboard
 worst-case latency. The current lifecycle remains
 `NOT_READY_FOR_PUBLICATION_SCALE_RUNS`, `COMPOSABLE_SECURITY_READY=false` and
 Stage4 `NOT_RUN`. Independent publication-held-out evaluation remains unrun.
+
+## Hosted platform comparison
+
+The exact results above describe the matched Windows reference environment.
+The initial Linux CI exposed a cross-platform floating-point difference in the
+PE exposure fixture. See [the portability contract](cross_platform_validation.md)
+for the failed-run link, measured errors, unchanged native budgets and the
+separate Linux/Windows checks. This does not change the Windows exact results.
