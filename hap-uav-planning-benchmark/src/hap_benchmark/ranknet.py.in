@@ -1,0 +1,415 @@
+"""Query-balanced RankNet ablation of the frozen compact32 ranker.
+
+The offline split, labels, candidate policy and hybrid selector come from the
+installed, byte-verified release wheel. Only the scorer is replaced. A new-dev
+gate must be selected before final evaluation; the default infinite threshold
+is deliberately an uncalibrated provisional policy, not a selected result.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+import hashlib
+import json
+import math
+import os
+import time
+from typing import Any
+
+import numpy as np
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+SCHEMA = "ranknet-compact32-querybalanced-B-linear-ndcg5-v1"
+OVERRIDE_FRACTIONS = (0.0, 0.25, 0.5, 0.75, 1.0)
+FROZEN_SOURCE = Path(__file__).resolve().parents[2] / "vendor" / "release"
+
+
+def _digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _atomic_torch(path: Path, value: Any) -> None:
+    temp = path.with_name(path.name + ".tmp")
+    with temp.open("wb") as stream:
+        torch.save(value, stream)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temp, path)
+
+
+def _atomic_json(path: Path, value: Any) -> None:
+    temp = path.with_name(path.name + ".tmp")
+    with temp.open("w", encoding="utf-8", newline="\n") as stream:
+        json.dump(value, stream, indent=2, ensure_ascii=False, allow_nan=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temp, path)
+
+
+def _output_guard(output: Path) -> Path:
+    from hap_uav_cvqkd.resources import RESOURCE_ROOT
+
+    output = Path(output).resolve()
+    if output.is_relative_to(FROZEN_SOURCE.resolve()) or output.is_relative_to(RESOURCE_ROOT.resolve()):
+        raise ValueError("RankNet output must be outside the frozen release")
+    return output
+
+
+@dataclass(frozen=True)
+class Normalizer:
+    """Training-only moments, zero-imputation and explicit missingness.
+
+    The transformed input is 64 columns: normalized compact32, then 32 missing
+    flags. Flags contain no new observation information. All-missing training
+    columns get mean zero and scale one. No validation/dev statistics are fit.
+    """
+
+    mean: np.ndarray
+    scale: np.ndarray
+
+    @classmethod
+    def fit(cls, x: np.ndarray) -> "Normalizer":
+        x = np.asarray(x, np.float64)
+        if x.ndim != 2 or x.shape[1] != 32 or not len(x) or np.isinf(x).any():
+            raise ValueError("Expected nonempty compact32 training features")
+        count = np.isfinite(x).sum(axis=0)
+        mean = np.divide(np.nansum(x, axis=0), count, out=np.zeros(32), where=count > 0)
+        centered = np.where(np.isfinite(x), x - mean, 0.0)
+        var = np.divide((centered**2).sum(axis=0), count, out=np.zeros(32), where=count > 0)
+        scale = np.sqrt(var)
+        scale[scale < 1e-8] = 1.0
+        return cls(mean.astype(np.float32), scale.astype(np.float32))
+
+    def transform(self, x: np.ndarray) -> np.ndarray:
+        x = np.asarray(x, np.float32)
+        if x.ndim != 2 or x.shape[1] != 32 or np.isinf(x).any():
+            raise ValueError("Expected finite-or-NaN compact32 features")
+        missing = np.isnan(x)
+        centered = np.where(missing, np.float32(0), (x - self.mean) / self.scale)
+        return np.concatenate((centered, missing.astype(np.float32)), axis=1).astype(np.float32)
+
+    def state_dict(self) -> dict:
+        return dict(mean=torch.from_numpy(self.mean.copy()), scale=torch.from_numpy(self.scale.copy()))
+
+    @classmethod
+    def from_state_dict(cls, state: dict) -> "Normalizer":
+        return cls(state["mean"].cpu().numpy().copy(), state["scale"].cpu().numpy().copy())
+
+
+class RankNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.network = nn.Sequential(nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 1))
+
+    def forward(self, features: torch.Tensor) -> torch.Tensor:
+        return self.network(features).squeeze(-1)
+
+
+def query_pairwise_loss(scores: torch.Tensor, relevance: torch.Tensor) -> torch.Tensor | None:
+    """Mean positive-direction logistic loss within one query; ties excluded."""
+    preferred = relevance[:, None] > relevance[None, :]
+    if not bool(preferred.any()):
+        return None
+    difference = scores[:, None] - scores[None, :]
+    return F.softplus(-difference[preferred]).mean()
+
+
+def balanced_query_loss(scores: torch.Tensor, relevance: torch.Tensor, qids: torch.Tensor) -> torch.Tensor:
+    """Equal query weighting irrespective of candidates or non-tied pair count."""
+    losses = []
+    for q in torch.unique(qids, sorted=True):
+        select = qids == q
+        loss = query_pairwise_loss(scores[select], relevance[select])
+        if loss is not None:
+            losses.append(loss)
+    if not losses:
+        return scores.sum() * 0.0
+    return torch.stack(losses).mean()
+
+
+def ndcg5_b_linear(scores: np.ndarray, y: np.ndarray, qid: np.ndarray) -> tuple[float | None, int]:
+    """Query-macro linear-gain B relevance NDCG5, informative queries only."""
+    values = []
+    scores = np.asarray(scores, float)
+    for q in np.unique(qid):
+        ids = np.flatnonzero(qid == q)
+        rel = np.asarray(y)[ids]
+        if len(np.unique(rel)) < 2:
+            continue
+        n = min(5, len(ids))
+        discount = np.log2(np.arange(2, n + 2))
+        order = np.argsort(-scores[ids], kind="stable")
+        ideal = np.sort(rel)[::-1][:n]
+        denominator = np.sum(ideal / discount)
+        if denominator > 0:
+            values.append(float(np.sum(rel[order[:n]] / discount) / denominator))
+    return (float(np.mean(values)) if values else None), len(values)
+
+
+@dataclass
+class RankNetModel:
+    network: RankNet
+    normalizer: Normalizer
+    metadata: dict
+
+    def predict(self, x: np.ndarray) -> np.ndarray:
+        self.network.eval()
+        with torch.inference_mode():
+            return self.network(torch.from_numpy(self.normalizer.transform(x))).numpy().copy()
+
+
+def load(path: Path | str) -> RankNetModel:
+    path = Path(path)
+    if path.is_dir():
+        path = path / "model.pt"
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    if state.get("schema") != SCHEMA:
+        raise ValueError("Not a verified RankNet compact32 ablation checkpoint")
+    if "metadata" not in state:
+        # Loading a training checkpoint for deployment always uses the saved
+        # validation-selected best scorer, never its potentially worse latest
+        # optimizer iterate.
+        if state.get("best_model") is None:
+            raise ValueError("RankNet checkpoint has no completed validation-selected epoch")
+        model_state = state["best_model"]
+        metadata = dict(seed=state["config"]["seed"], config_id=state["config_id"],
+                        best_epoch=state["best_epoch"], B_linear_NDCG5=state["best_score"],
+                        training_complete=state["epoch"] >= state["config"]["max_epochs"]
+                        or state["stale"] >= state["config"]["patience"])
+    else:
+        model_state, metadata = state["model"], state["metadata"]
+    network = RankNet()
+    network.load_state_dict(model_state)
+    network.eval()
+    return RankNetModel(network, Normalizer.from_state_dict(state["normalizer"]), metadata)
+
+
+def _summary(rows: list[dict], scores: np.ndarray, tolerance: dict) -> dict:
+    from hap_uav_cvqkd.learning.labels import rank_metrics
+
+    metrics = rank_metrics(rows, scores, tolerance)
+    useful = [m["NDCG5"] for m in metrics if m["NDCG5"] is not None]
+    return dict(
+        queries=len(metrics),
+        A_ordinal_linear_NDCG5=float(np.mean(useful)) if useful else None,
+        A_informative_queries=len(useful),
+        top1_tolerance=float(np.mean([m["top1_tolerance"] for m in metrics])) if metrics else None,
+        mean_regret_bits=float(np.mean([m["regret_bits"] for m in metrics])) if metrics else None,
+        scope="Archived seed-separated calibration queries used for model selection; descriptive, not independent test",
+        pure_top1_query_rows=metrics,
+    )
+
+
+def train(
+    output: Path | str,
+    seed: int,
+    *,
+    max_epochs: int = 50,
+    patience: int = 5,
+    batch_queries: int = 32,
+    resume: bool = True,
+    max_new_epochs: int | None = None,
+) -> dict:
+    """Train/resume with all optimizer, generator and best-model state intact.
+
+    Epoch boundaries are checkpointed atomically. Interruptions during an epoch
+    restore its start state on resume (including RNG), so no half epoch is
+    silently counted as completed. Three final seeds must be run separately.
+    """
+    from hap_uav_cvqkd.learning.dataset import load_role
+    from hap_uav_cvqkd.learning.labels import grouped, tolerance_from_training
+    from hap_uav_cvqkd.resources import RESOURCE_ROOT, verify_resources
+
+    verify_resources()
+    output = _output_guard(Path(output))
+    if max_epochs < 1 or patience < 1 or batch_queries < 1 or (max_new_epochs is not None and max_new_epochs < 0):
+        raise ValueError("Invalid RankNet training budget")
+    torch.set_num_threads(1)
+    train_rows, train_x = load_role("train")
+    val_rows, val_x = load_role("calibration")
+    if {r["seed"] for r in train_rows} & {r["seed"] for r in val_rows}:
+        raise ValueError("Archived train and calibration roots overlap")
+    tolerance = tolerance_from_training(train_rows)
+    train_x, train_y, train_qid, train_rows, train_audit = grouped(train_rows, train_x, "B", tolerance)
+    val_x, val_y, val_qid, val_rows, val_audit = grouped(val_rows, val_x, "B", tolerance)
+    train_queries = np.array([i for i, row in enumerate(train_audit) if row["informative"]], dtype=int)
+    if not len(train_queries) or not any(row["informative"] for row in val_audit):
+        raise ValueError("No informative train/calibration B-label queries")
+    source_files = [RESOURCE_ROOT / "dataset" / f"{role}.{ext}" for role in ["train", "calibration"] for ext in ["csv", "npz"]]
+    config = dict(schema=SCHEMA, seed=int(seed), lr=0.001, max_epochs=max_epochs, patience=patience,
+                  batch_queries=batch_queries, source_hash=_digest(Path(__file__)),
+                  data={p.name: _digest(p) for p in source_files}, normalization="train-only compact32 + missing flags",
+                  selection="B-label linear-gain NDCG@5 on informative calibration queries; earliest best")
+    config_id = hashlib.sha256(json.dumps(config, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    output.mkdir(parents=True, exist_ok=True)
+    checkpoint = output / "checkpoint.pt"
+    if checkpoint.exists() and not resume:
+        raise FileExistsError(checkpoint)
+    torch.manual_seed(int(seed))
+    generator = np.random.default_rng(int(seed))
+    normalizer = Normalizer.fit(train_x)
+    tx = torch.from_numpy(normalizer.transform(train_x))
+    ty = torch.from_numpy(train_y)
+    tq = torch.from_numpy(train_qid)
+    network = RankNet()
+    optimizer = torch.optim.Adam(network.parameters(), lr=0.001)
+    epoch, best_epoch, stale, elapsed = 0, 0, 0, 0.0
+    best_score = -math.inf
+    best_state = None
+    history = []
+    if checkpoint.exists():
+        saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        if saved["config_id"] != config_id or saved["config"] != config:
+            raise ValueError("RankNet resume producer/config/data identity mismatch")
+        network.load_state_dict(saved["model"])
+        optimizer.load_state_dict(saved["optimizer"])
+        normalizer = Normalizer.from_state_dict(saved["normalizer"])
+        tx = torch.from_numpy(normalizer.transform(train_x))
+        generator.bit_generator.state = saved["generator"]
+        torch.set_rng_state(saved["torch_rng"])
+        epoch, best_epoch, stale, elapsed = saved["epoch"], saved["best_epoch"], saved["stale"], saved["elapsed_s"]
+        best_score, best_state, history = saved["best_score"], saved["best_model"], saved["history"]
+
+    start_epoch = epoch
+    began = time.perf_counter()
+
+    def save_checkpoint():
+        _atomic_torch(checkpoint, dict(schema=SCHEMA, config=config, config_id=config_id, model=network.state_dict(),
+            optimizer=optimizer.state_dict(), normalizer=normalizer.state_dict(), generator=generator.bit_generator.state,
+            torch_rng=torch.get_rng_state(), epoch=epoch, best_epoch=best_epoch, stale=stale,
+            elapsed_s=elapsed + time.perf_counter() - began, best_score=best_score,
+            best_model=best_state, history=history))
+
+    # Initial checkpoint makes a first-epoch interruption resumable too.
+    if not checkpoint.exists():
+        save_checkpoint()
+    interrupted = False
+    while epoch < max_epochs and stale < patience and (max_new_epochs is None or epoch - start_epoch < max_new_epochs):
+        # The last checkpoint represents this exact epoch's start. Do not save a
+        # partially updated optimizer/network with the prior epoch counter.
+        try:
+            network.train()
+            order = generator.permutation(train_queries)
+            losses = []
+            for offset in range(0, len(order), batch_queries):
+                qbatch = order[offset:offset + batch_queries]
+                mask_np = np.isin(train_qid, qbatch)
+                mask = torch.from_numpy(mask_np)
+                optimizer.zero_grad(set_to_none=True)
+                loss = balanced_query_loss(network(tx[mask]), ty[mask], tq[mask])
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("Non-finite RankNet loss")
+                loss.backward()
+                optimizer.step()
+                losses.append(float(loss.detach()))
+            current = RankNetModel(network, normalizer, {})
+            scores = current.predict(val_x)
+            score, informative = ndcg5_b_linear(scores, val_y, val_qid)
+            if score is None:
+                raise ValueError("Undefined validation NDCG5")
+            epoch += 1
+            if score > best_score:
+                best_score, best_epoch, stale = score, epoch, 0
+                best_state = {k: value.detach().clone() for k, value in network.state_dict().items()}
+            else:
+                stale += 1
+            history.append(dict(epoch=epoch, mean_batch_query_loss=float(np.mean(losses)),
+                                validation_B_linear_ndcg5=score, informative_validation_queries=informative,
+                                best_epoch=best_epoch, elapsed_s=elapsed + time.perf_counter() - began))
+            save_checkpoint()
+            _atomic_json(output / "training_log.json", history)
+        except KeyboardInterrupt:
+            # Report only the last durable epoch; its RNG/optimizer is restored
+            # next invocation, even if the interrupted epoch consumed work.
+            interrupted = True
+            break
+    durable = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    epoch, best_epoch = durable["epoch"], durable["best_epoch"]
+    complete = epoch >= max_epochs or durable["stale"] >= patience
+    receipt = dict(status="ok" if complete else "partial", schema=SCHEMA, seed=int(seed), config_id=config_id,
+                   epochs_completed=epoch, best_epoch=best_epoch, max_epochs=max_epochs,
+                   early_stopped=durable["stale"] >= patience, interrupted=interrupted,
+                   elapsed_s=durable["elapsed_s"], train_rows=len(train_rows), calibration_rows=len(val_rows),
+                   informative_train_queries=len(train_queries), informative_validation_queries=sum(r["informative"] for r in val_audit),
+                   tolerance=tolerance, gate_calibrated_on_new_dev=False,
+                   checkpoint=str(checkpoint), checkpoint_sha256=_digest(checkpoint),
+                   frozen_checkpoint_modified=False, final_evaluation_accessed=False)
+    if durable["best_model"] is not None:
+        metadata = dict(schema=SCHEMA, seed=int(seed), config_id=config_id, best_epoch=best_epoch,
+                        B_linear_NDCG5=durable["best_score"], normalization=config["normalization"],
+                        source_data=config["data"], training_complete=complete)
+        _atomic_torch(output / "model.pt", dict(schema=SCHEMA, model=durable["best_model"],
+                     normalizer=durable["normalizer"], metadata=metadata))
+        restored = load(output)
+        receipt["model_sha256"] = _digest(output / "model.pt")
+        receipt["model_bytes"] = (output / "model.pt").stat().st_size
+        predictions = restored.predict(val_x)
+        receipt["calibration_metrics"] = _summary(val_rows, predictions, tolerance)
+        receipt["calibration_metrics"]["B_linear_NDCG5"], _ = ndcg5_b_linear(predictions, val_y, val_qid)
+        from hap_uav_cvqkd.learning.ranker import load_frozen
+
+        xgb_predictions = load_frozen().predict(val_x)
+        receipt["frozen_XGBoost_calibration_metrics"] = _summary(val_rows, xgb_predictions, tolerance)
+        receipt["frozen_XGBoost_calibration_metrics"]["B_linear_NDCG5"], _ = ndcg5_b_linear(xgb_predictions, val_y, val_qid)
+    _atomic_json(output / "receipt.json", receipt)
+    return receipt
+
+
+def calibrate_thresholds(margins: np.ndarray | list[float]) -> list[dict]:
+    """Map new-dev disagreement margins to the five prespecified gate targets.
+
+    Selection uses no labels or test results. Exact tied margins cannot be split
+    by a scalar strict gate: choose closest achievable fraction, then fewer
+    overrides, then the larger threshold. Thresholds remain nonnegative, as in
+    native V1. Zero-margin disagreements cannot override; report the limitation.
+    """
+    margins = np.asarray(margins, float)
+    if margins.ndim != 1 or not np.isfinite(margins).all() or np.any(margins < -1e-10):
+        raise ValueError("Require finite nonnegative disagreement margins from new-dev only")
+    margins = np.maximum(margins, 0.0)
+    candidates = np.unique(np.r_[0.0, margins, np.inf])
+    fraction = np.array([float(np.mean(margins > threshold)) if len(margins) else 0.0 for threshold in candidates])
+    result = []
+    for target in OVERRIDE_FRACTIONS:
+        if target == 0.0 or not len(margins):
+            selected = len(candidates) - 1
+        else:
+            selected = min(range(len(candidates)), key=lambda i: (abs(fraction[i] - target), fraction[i], -candidates[i]))
+        result.append(dict(target_override_fraction=target, threshold=float(candidates[selected]),
+                           actual_override_fraction=float(fraction[selected]), disagreement_count=len(margins),
+                           zero_margin_disagreements=int(np.sum(margins == 0.0)), source="new development disagreements only"))
+    return result
+
+
+class RankNetPolicy:
+    """Native V1 candidate-policy1/hybrid interface with an independent scorer."""
+
+    def __init__(self, path_or_model: Path | str | RankNetModel, threshold: float = math.inf):
+        self.model = path_or_model if isinstance(path_or_model, RankNetModel) else load(path_or_model)
+        if not 0 <= threshold <= math.inf:
+            raise ValueError("Nonnegative gate threshold required")
+        self.threshold = float(threshold)
+
+    def act(self, observation, rng=None) -> dict:
+        from hap_uav_cvqkd.learning.base_features import Observation
+        from hap_uav_cvqkd.planning.ltr_eaceg import select
+
+        native = Observation(np.asarray(observation.q), float(observation.remaining_j),
+                             float(observation.heading_rad), int(observation.slot), int(observation.past_clear_slots))
+        return select(native, observation.current, self.model, kind="hybrid", policy=1,
+                      horizon=1, schema="compact", threshold=self.threshold)
+
+    __call__ = act
+
+    def state_dict(self) -> dict:
+        return dict(threshold=self.threshold, config_id=self.model.metadata.get("config_id"))
+
+    def load_state_dict(self, state: dict) -> None:
+        if state["config_id"] != self.model.metadata.get("config_id"):
+            raise ValueError("RankNet policy checkpoint identity mismatch")
+        if state["threshold"] != self.threshold:
+            raise ValueError("RankNet gate identity mismatch")

@@ -1,0 +1,7 @@
+# Producer hashes cover the actual bytes on disk, including line endings.
+* -text
+*.py diff=python
+requirements-lock.txt whitespace=cr-at-eol
+# Preserve the supplied timing scripts byte for byte.
+design/timing.py whitespace=-blank-at-eof
+design/test_timing.py whitespace=-blank-at-eof
